@@ -70,4 +70,6 @@ R
 
 # Exit the Docker container
 
+without stopping the container. You can attach to it later.
+
 Ctrl-p; Ctrl-q
