@@ -8,25 +8,7 @@
 
 3. Run the docker container in detached mode
 
-`docker run -dit shahsam/covidscenariopipeline`
-
-4. Make sure the container is running.
-
-`docker ps -a`
-
-Output should look something like the following. STATUS should say "Up".
-
-```
-CONTAINER ID        IMAGE                           COMMAND             CREATED             STATUS                   PORTS               NAMES
-9b422830d394        shahsam/covidscenariopipeline   "/bin/bash"         6 hours ago         Up 6 hours                                   serene_solomon
-```
-
-5. Attach to the container.
-
-`docker attach <CONTAINER ID or NAMES listed above>`
-From the example output above:
-`docker attach serene_solomon`
-
+`docker run -it shahsam/covidscenariopipeline`
 # Checkout projects from GitHub
 
 The COVIDScenarioPipeline repo will be put inside the COVID19_<spatial> repo. They are treated as independent, so push and pull code to them independently, and make sure they are both at the specific commit that you need.
