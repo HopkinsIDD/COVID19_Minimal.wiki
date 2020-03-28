@@ -39,13 +39,13 @@ Rscript make_makefile.R
 Run the following in R to install and re-run the Rscript command above.
 ```
 R
-> devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/covidcommon'
-> devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/hospitalization')
-> # When prompted "Enter one or more numbers, or an empty line to skip updates:" hit <Enter>
-> # at the time of this writing, the report_generation package does not install. But it should eventually. It can be skipped for now.
-> devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/report_generation')
-> q()
-> Save workspace image? [y/n/c]: n
+devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/covidcommon'
+devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/hospitalization')
+# When prompted "Enter one or more numbers, or an empty line to skip updates:" hit <Enter>
+# at the time of this writing, the report_generation package does not install. But it should eventually. It can be skipped for now.
+devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/report_generation')
+q()
+Save workspace image? [y/n/c]: n
 ```
 
 2. Build and run.
