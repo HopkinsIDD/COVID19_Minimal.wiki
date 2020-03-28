@@ -11,7 +11,6 @@ The COVIDScenarioPipeline repo will be put inside the COVID19_<spatial> repo. Th
 ```
 cd COVID19_Minimal
 git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
-cd .. # to end in COVID19_Minimal
 ```
 
 # Run Docker Image
