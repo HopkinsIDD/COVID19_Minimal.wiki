@@ -57,7 +57,7 @@ Run the following in R to install and re-run the Rscript command above.
 ```
 R
 > devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/covidcommon')
-> # at the time of this writing, this doesn't install. But it should eventually. It can be skipped for now.
+> # at the time of this writing, the report_generation package does not install. But it should eventually. It can be skipped for now.
 > devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/report_generation')
 > devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/hospitalization')
 > q() # Exit interactive R shell
