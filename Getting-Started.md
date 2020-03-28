@@ -4,7 +4,7 @@
 
 2. Pull the docker image from hub.docker.com. You'll only have to do this the first time.
 
-`sudo docker pull shahsam/covidscenariopipeline:latest`
+`docker pull shahsam/covidscenariopipeline:latest`
 
 3. Run the docker container in detached mode
 
