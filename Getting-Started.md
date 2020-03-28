@@ -8,7 +8,8 @@
 
 3. Run the docker container in detached mode
 
-`docker run -it shahsam/covidscenariopipeline`
+`docker run -it --rm shahsam/covidscenariopipeline`
+
 # Checkout projects from GitHub
 
 The COVIDScenarioPipeline repo will be put inside the COVID19_<spatial> repo. They are treated as independent, so push and pull code to them independently, and make sure they are both at the specific commit that you need.
