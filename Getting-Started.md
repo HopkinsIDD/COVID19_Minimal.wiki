@@ -72,4 +72,4 @@ R
 
 without stopping the container. You can attach to it later.
 
-Ctrl-p; Ctrl-q
+Type Ctrl-p; Ctrl-q
