@@ -124,16 +124,16 @@ Tada! The data that you are looking for should be in csv's in the folders `model
 
 `rmarkdown::draft("report/HI_report.Rmd",template="state_report",package="report.generation")`
 
-3. Edit the R markdown. In this case, report/HI_report.Rmd.
+3. Edit the .Rmd. In this case, report/HI_report.Rmd.
 
 * Replace "[STATE POSTAL CODE  HERE]" with "HI".
-* On the following line, replace "../.." with the path from the R markdown to the spatial repo folder. In this case, replace with "../.." with  ".."
+* Find the line listed below and replace "../.." with the path from the .Rmd to the spatial repo folder. In this case, replace with "../.." with  ".."
 
 `knitr::opts_knit$set(root.dir = "../..") ##Assumes we are in a subdirectory of notebooks`
 
-4. Write the following line into compile_Rmd.R. (This script is later used by fancy automation.)
+4. Write the render line into compile_Rmd.R. (compile_Rmd.R is later used by fancy automation.)
 
-`rmarkdown::render("report/HI_report.Rmd")`
+echo 'rmarkdown::render("report/HI_report.Rmd")' >compile_Rmd.R
 
 5. Render the report.
 
