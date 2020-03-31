@@ -8,7 +8,7 @@ The COVIDScenarioPipeline repo will be put inside the COVID19_<spatial> repo. Th
 
 `git clone https://github.com/yourgithubuser/COVID19_Hawaii.git`
 
-3. Checkout COVIDScenarioPipeline repo within the spatial repo. For now, checkout the "dataseed" branch.
+3. Checkout COVIDScenarioPipeline repo within the spatial repo. For now, use the "dataseed" branch of COVIDScenarioPipeline.
 
 ```
 cd COVID19_Hawaii
