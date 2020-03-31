@@ -76,6 +76,7 @@ There are several tags in the config like `<Your State Postal Code>`.  Fill thes
 | name        | Give it a name       | hawaii  |
 | spatial_setup::modeled_states | This should be a list of the states you want to simulate, with each state on it's own line preceded by `-` | modeled_states:<br>   - MD<br>   - VA |
 | spatial_setup::shapefile | A path to a shapefile relative to spatial_setup::base_path (check [here](https://www.census.gov/cgi-bin/geo/shapefiles/index.php) with a GEOID column. | shapefile: maryland_counties.shp |
+| spatial_setup::popnodes | The name of the column in spatial_setup::geodata file that specifies population | pop2010 |
 | spatial_setup::shapefile_name | same as above | shapefile_name: maryland_counties.shp |
 | importation::census_api_key | An api_key to use [tidycensus](https://walkerke.github.io/tidycensus/reference/census_api_key.html).| Please protect this key |
 
