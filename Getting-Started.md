@@ -64,7 +64,7 @@ R
 devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/covidcommon')
 devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/hospitalization')
 # When prompted "Enter one or more numbers, or an empty line to skip updates:" hit <Enter>
-# at the time of this writing, the report_generation package does not install. But it should eventually. It can be skipped for now.
+# For now, the report_generation package does not install. But it should eventually. It can be skipped for now.
 devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/report_generation')
 q()
 Save workspace image? [y/n/c]: n
@@ -74,7 +74,29 @@ Save workspace image? [y/n/c]: n
 
 `make`
 
-3. Tada! The data that you are looking for should be in csv's in the folders `model_output` and `hospitalization`.
+
+Tada! The data that you are looking for should be in csv's in the folders `model_output` and `hospitalization`.
+
+
+## Generate the report
+
+1. Make a report directory just to keep things organized.
+
+`mkdir report`
+
+2. In R, make the initial R markdown by running
+
+`rmarkdown::draft("report/HI_report.Rmd",template="state_report",package="report.generation")`
+
+3. Write this line into compile_Rmd.R. (This script is later used by fancy automation.)
+
+`rmarkdown::render("report/HI_report.Rmd")`
+
+4. Render the report.
+
+`Rscript compile_Rmd.R`
+
+Tada again! The report should be in report/HI_report.html. Open in a browser.
 
 # Exit the Docker container
 
