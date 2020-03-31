@@ -49,6 +49,10 @@ devtools::install_github("HopkinsIDD/covidImportation",ref="v1.2")
 3. `python3 build-model-input.py`
 4. Check the contents of data/geodata.csv. If the geoids end in ".0", remove the ".0".
 
+# Get shapefile data
+
+Put it in the data folder.
+
 # Edit the config
 
 The config file config.yml controls all of the options currently available. This file has a tabbed outline structure. We will refer to keys using their full position in the outline.  For example, we denote
