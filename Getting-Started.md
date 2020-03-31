@@ -61,7 +61,7 @@ as `spatial_setup::geodata` having a value of `minimal`
 
 Some parts of the pipeline are only for US states. If modeling one or more US states, see Case 1. Otherwise, see Case 2.
 
-For both cases, delete the line `this_file_is_unedited`, or set it's value to FALSE. This was put in just to make sure people edited the config.yml.
+For both cases, delete the line `this_file_is_unedited`, or set it's value to FALSE. This is just to make sure people edit the config.yml.
 
 ## Case 1 - Modeling a US state
 
