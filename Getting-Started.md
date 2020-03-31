@@ -106,40 +106,32 @@ devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed'
 
 Re-run the Rscript command from step 1.
 
-2. Build and run.
-
-`make`
-
-
-Tada! The data that you are looking for should be in csv's in the folders `model_output` and `hospitalization`.
-
-
-## Generate the report
-
-1. Make a report directory just to keep things organized.
+3. Make a report directory just to keep things organized.
 
 `mkdir report`
 
-2. In R, make the initial R markdown (.Rmd) by running the following command. When it opens an editor to the .Rmd, save and exit.
+4. In R, make the initial R markdown (.Rmd) by running the following command. When it opens an editor to the .Rmd, save and exit.
 
 `rmarkdown::draft("report/HI_report.Rmd",template="state_report",package="report.generation")`
 
-3. Edit the .Rmd. In this case, report/HI_report.Rmd.
+5. Edit the .Rmd. In this case, report/HI_report.Rmd.
 
 * Replace "[STATE POSTAL CODE  HERE]" with "HI".
 * Find the line listed below and replace "../.." with the path from the .Rmd to the spatial repo folder. In this case, replace with "../.." with  ".."
 
 `knitr::opts_knit$set(root.dir = "../..") ##Assumes we are in a subdirectory of notebooks`
 
-4. Write the render line into compile_Rmd.R. (compile_Rmd.R is later used by fancy automation.)
+6. Write the render line into compile_Rmd.R. (compile_Rmd.R is later used by fancy automation.)
 
 echo 'rmarkdown::render("report/HI_report.Rmd")' >compile_Rmd.R
 
-5. Render the report.
+7. Build and run.
 
-`Rscript compile_Rmd.R`
+`make`
 
-Tada again! The report should be in report/HI_report.html. Open in a browser.
+Tada! The data that you are looking for is in csv's in the folders `model_output` and `hospitalization`.
+
+The report you are looking for is in report/HI_report.html. View with your new browser.
 
 # Exit the Docker container
 
