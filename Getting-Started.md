@@ -123,7 +123,7 @@ Re-run the Rscript command from step 1.
 
 6. Write the render line into compile_Rmd.R. (compile_Rmd.R is later used by fancy automation.)
 
-echo 'rmarkdown::render("report/HI_report.Rmd")' >compile_Rmd.R
+`echo 'rmarkdown::render("report/HI_report.Rmd")' >compile_Rmd.R`
 
 7. Build and run.
 
