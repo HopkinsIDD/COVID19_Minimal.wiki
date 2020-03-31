@@ -121,7 +121,7 @@ Tada! The data that you are looking for should be in csv's in the folders `model
 
 `knitr::opts_knit$set(root.dir = "../..") ##Assumes we are in a subdirectory of notebooks`
 
-4. Write this line into compile_Rmd.R. (This script is later used by fancy automation.)
+4. Write the following line into compile_Rmd.R. (This script is later used by fancy automation.)
 
 `rmarkdown::render("report/HI_report.Rmd")`
 
