@@ -27,6 +27,10 @@ git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
 
 `docker run -it --rm -v "$(pwd)":/home/app/covidsp shahsam/covidscenariopipeline`
 
+4. You are now in the docker container in /home/app. The files from the directory you ran step #3 from are in /home/app/covidsp. You should edit files from your local machine and run scripts from this docker container.
+
+`cd covidsp`
+ 
 # Generate geodata.csv and mobility.txt
 
 1. `cd COVIDScenarioPipeline/data`
@@ -38,7 +42,7 @@ git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
 
 # Build and run
 
-1. You are now in the docker container in /home/app. Create the Makefile using the R script.
+1. Create the Makefile using the R script.
 
 ```
 cd covidsp
