@@ -51,7 +51,31 @@ devtools::install_github("HopkinsIDD/covidImportation",ref="v1.0")
 
 # Edit the config
 
-**TODO**
+The config file config.yml controls all of the options currently available without altering the underlying code.  Some parts of that underlying code are specific to US states.  The config.yml is a file that has a tabbed outline structure.  We will refer to keys using their full position in the outline.  For example, we denote
+```
+spatial_setup:
+  ...
+  geodata: minimal
+```
+as `spatial_setup::geodata` having a value of `minimal`
+
+## Case 1 - You are modeling a US state
+
+In this case, there are several tags in the config like `<Your State Postal Code>`.  These tags represent places you will need to fill in state specific information.  
+
+| Config Item | Explanation of Value |
+|-------------------------------|-----------------------|
+| spatial_setup::modeled_states | This should be a list of the states you want to simulate, with each state on it's own line preceded by `-` |
+| spatial_setup::shapefile | A path to a shapefile (check [here](https://www.census.gov/cgi-bin/geo/shapefiles/index.php) with a GEOID column. |
+| spatial_setup::shapefile_name | same as above |
+| importation::census_api_key | An api_key to use [tidycensus](https://walkerke.github.io/tidycensus/reference/census_api_key.html).|
+
+## Case 2 - You are not modeling a US state
+
+Instead of adding to the config, you will want to remove.  The `importation` section of the report is state specifc, and will need to be removed.  Similarly, `seeding::method FolderDraw` relies on the importation process and will not be run.  Instead, you will need to use `seeding::method` PoissonDistributed, and specify a lambda_file.  This repository has an example seeding::lambda_file `data/minimal/seeding.csv`.
+
+The file referenced by `seeding::lambda_file`, should have three columns, `place` with the geoid of the seeded case, `date` the date that the case occurs, and `amount` the percentage of the population that are infected.  These numbers are then provided to a poisson distribution to determine the actual number of imported cases.
+
 
 # Build and run
 
