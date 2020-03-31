@@ -117,7 +117,7 @@ Tada! The data that you are looking for should be in csv's in the folders `model
 3. Edit the R markdown.
 
 * Replace "[STATE POSTAL CODE  HERE]" with "HI".
-* On the following line, replace "../.." with the path from the R markdown to the spatial repo folder.
+* On the following line, replace "../.." with the path from the R markdown to the spatial repo folder. In this case, replace with "../.." with  ".."
 
 `knitr::opts_knit$set(root.dir = "../..") ##Assumes we are in a subdirectory of notebooks`
 
