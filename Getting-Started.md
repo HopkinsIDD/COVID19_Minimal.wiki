@@ -2,11 +2,11 @@
 
 The COVIDScenarioPipeline repo will be put inside the COVID19_<spatial> repo. They are treated as independent, so push and pull code to them independently, and make sure they are both at the specific commit that you need.
 
-1. Create a spatial repo from the COVID19_Minimal template by navigating to `https://github.com/HopkinsIDD/COVID19_Minimal` and clicking "Use this template". For this example, we'll do Hawai'i. We will name it COVID19_Hawaii
+1. Create a spatial repo from the COVID19_Minimal template by navigating to `https://github.com/HopkinsIDD/COVID19_Minimal` and clicking "Use this template". For this example, we'll do Hawai'i. We will name it COVID19_Hawaii and create the repository as yourgithubuser
 
 2. Checkout the spatial repo you just created.
 
-`git clone https://github.com/<wherever you put it>/COVID19_Hawaii.git`
+`git clone https://github.com/yourgithubuser/COVID19_Hawaii.git`
 
 3. Checkout COVIDScenarioPipeline repo within the spatial repo. For now, checkout the "dataseed" branch.
 
