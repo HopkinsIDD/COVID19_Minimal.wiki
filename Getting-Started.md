@@ -2,14 +2,16 @@
 
 The COVIDScenarioPipeline repo will be put inside the COVID19_<spatial> repo. They are treated as independent, so push and pull code to them independently, and make sure they are both at the specific commit that you need.
 
-1. Checkout the spatial repo. In this case, we will checkout COVID19_Minimal.
+1. Create a spatial repo from the COVID19_Minimal template by navigating to `https://github.com/HopkinsIDD/COVID19_Minimal` and clicking "Use this template". For this example, we'll do Hawai'i. We will name it COVID19_Hawaii
 
-`git clone https://github.com/HopkinsIDD/COVID19_Minimal.git`
+2. Checkout the spatial repo you just created.
 
-2. Checkout COVIDScenarioPipeline repo within the spatial repo
+`git clone https://github.com/<wherever you put it>/COVID19_Hawaii.git`
+
+3. Checkout COVIDScenarioPipeline repo within the spatial repo
 
 ```
-cd COVID19_Minimal
+cd COVID19_Hawaii
 git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
 ```
 
@@ -24,6 +26,15 @@ git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
 3. Run the docker container with your current directory mounted as /home/app/covidsp
 
 `docker run -it --rm -v "$(pwd)":/home/app/covidsp shahsam/covidscenariopipeline`
+
+# Generate geodata.csv and mobility.txt
+
+1. `cd COVIDScenarioPipeline/data`
+2. Edit build-model-input.py
+* Change **filterUSPS** to match the state postal code of the states you are interested in. For this example, "HI".
+* Change **foldername** to match your spatial scenario. For this example, "../../data".
+3. `python3 build-model-input.py`
+
 
 # Build and run
 
