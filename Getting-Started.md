@@ -44,10 +44,7 @@ git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
 
 1. Create the Makefile using the R script.
 
-```
-cd covidsp
-Rscript make_makefile.R
-```
+`Rscript make_makefile.R`
 
 2. If you get a message like: `Error in loadNamespace(name) : there is no package called ‘covidcommon’`
 
