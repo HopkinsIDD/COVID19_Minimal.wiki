@@ -13,7 +13,7 @@ The COVIDScenarioPipeline repo will be put inside the COVID19_<spatial> repo. Th
 ```
 cd COVID19_Hawaii
 git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
-git branch dataseed
+git branch dataseed # For now, switch to the dataseed branch
 ```
 
 # Run Docker Image
@@ -39,6 +39,7 @@ git branch dataseed
 * Change **filterUSPS** to match the state postal code of the states you are interested in. For this example, "HI".
 * Change **foldername** to match your spatial scenario. For this example, "../../data".
 3. `python3 build-model-input.py`
+4. Check the geodata.csv. If the geoids end in ".0", remove the ".0".
 
 
 # Build and run
