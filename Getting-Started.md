@@ -51,7 +51,7 @@ devtools::install_github("HopkinsIDD/covidImportation",ref="v1.0")
 
 # Edit the config
 
-The config file config.yml controls all of the options currently available without altering the underlying code.  Some parts of that underlying code are specific to US states.  The config.yml is a file that has a tabbed outline structure.  We will refer to keys using their full position in the outline.  For example, we denote
+The config file config.yml controls all of the options currently available. This file has a tabbed outline structure. We will refer to keys using their full position in the outline.  For example, we denote
 ```
 spatial_setup:
   ...
@@ -59,20 +59,22 @@ spatial_setup:
 ```
 as `spatial_setup::geodata` having a value of `minimal`
 
-No matter which case you are in, please delete the line `this_file_is_unedited`, or set it's value to FALSE 
+Some parts of the pipeline are only for US states. If modeling one or more US states, see Case 1. Otherwise, see Case 2.
 
-## Case 1 - You are modeling a US state
+For both cases, delete the line `this_file_is_unedited`, or set it's value to FALSE. This was put in just to make sure people edited the config.yml.
 
-In this case, there are several tags in the config like `<Your State Postal Code>`.  These tags represent places you will need to fill in state specific information.  
+## Case 1 - Modeling a US state
 
-| Config Item | Explanation of Value |
-|-------------------------------|-----------------------|
-| spatial_setup::modeled_states | This should be a list of the states you want to simulate, with each state on it's own line preceded by `-` |
-| spatial_setup::shapefile | A path to a shapefile (check [here](https://www.census.gov/cgi-bin/geo/shapefiles/index.php) with a GEOID column. |
-| spatial_setup::shapefile_name | same as above |
-| importation::census_api_key | An api_key to use [tidycensus](https://walkerke.github.io/tidycensus/reference/census_api_key.html).|
+There are several tags in the config like `<Your State Postal Code>`.  Fill these tags in with state-specific information.  
 
-## Case 2 - You are not modeling a US state
+| Config Item | Explanation of Value | Example | 
+|-------------|----------------------|---------|
+| spatial_setup::modeled_states | This should be a list of the states you want to simulate, with each state on it's own line preceded by `-` | modeled_states:<br>   - MD<br>   - VA |
+| spatial_setup::shapefile | A path to a shapefile relative to spatial_setup::base_path (check [here](https://www.census.gov/cgi-bin/geo/shapefiles/index.php) with a GEOID column. | shapefile: maryland_counties.shp |
+| spatial_setup::shapefile_name | same as above | shapefile_name: maryland_counties.shp |
+| importation::census_api_key | An api_key to use [tidycensus](https://walkerke.github.io/tidycensus/reference/census_api_key.html).| Please protect this key |
+
+## Case 2 - Not modeling a US state
 
 Instead of adding to the config, you will want to remove.  The `importation` section of the report is state specifc, and will need to be removed.  Similarly, `seeding::method FolderDraw` relies on the importation process and will not be run.  Instead, you will need to use `seeding::method` PoissonDistributed, and specify a lambda_file.  This repository has an example seeding::lambda_file `data/minimal/seeding.csv`.
 
