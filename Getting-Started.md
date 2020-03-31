@@ -31,7 +31,15 @@ git branch dataseed # For now, switch to the dataseed branch
 4. You are now in the docker container in /home/app. The files from the directory you ran step #3 from are in /home/app/covidsp. You should edit files from your local machine and run scripts from this docker container.
 
 `cd covidsp`
- 
+
+5. The Docker container needs some extra R things installed right now. Run these commands in an R prompt.
+
+```
+install.packages("splines2")
+install.packages("nnls")
+devtools::install_github("HopkinsIDD/covidImportation",ref="v1.0")
+``` 
+
 # Generate geodata.csv and mobility.txt
 
 1. `cd COVIDScenarioPipeline/data`
