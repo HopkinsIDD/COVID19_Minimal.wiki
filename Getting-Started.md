@@ -59,6 +59,8 @@ spatial_setup:
 ```
 as `spatial_setup::geodata` having a value of `minimal`
 
+No matter which case you are in, please delete the line `this_file_is_unedited`, or set it's value to FALSE 
+
 ## Case 1 - You are modeling a US state
 
 In this case, there are several tags in the config like `<Your State Postal Code>`.  These tags represent places you will need to fill in state specific information.  
