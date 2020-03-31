@@ -13,7 +13,9 @@ The COVIDScenarioPipeline repo will be put inside the COVID19_<spatial> repo. Th
 ```
 cd COVID19_Hawaii
 git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
+cd COVIDScenarioPipeline
 git checkout origin/dataseed -b dataseed # For now, switch to the dataseed branch. This will eventually be merged to master.
+cd ..
 ```
 
 # Run Docker Image
