@@ -47,7 +47,7 @@ devtools::install_github("HopkinsIDD/covidImportation",ref="v1.2")
 * Change **filterUSPS** to match the state postal code of the states you are interested in. For this example, "HI".
 * Change **foldername** to match your spatial scenario. For this example, "../../data/".
 3. `python3 build-model-input.py`
-4. Check the geodata.csv. If the geoids end in ".0", remove the ".0".
+4. Check the contents of data/geodata.csv. If the geoids end in ".0", remove the ".0".
 
 # Edit the config
 
