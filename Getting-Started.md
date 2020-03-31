@@ -90,7 +90,7 @@ The file referenced by `seeding::lambda_file`, should have three columns, `place
 
 2. If you get a message like: `Error in loadNamespace(name) : there is no package called ‘covidcommon’`
 
-Run the following in R to install and re-run the Rscript command above.
+Run the following in R to install.
 ```
 devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/covidcommon')
 devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/hospitalization')
@@ -98,6 +98,8 @@ devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed'
 # For now, the report_generation package does not install. But it should eventually. It can be skipped for now.
 devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/report_generation')
 ```
+
+Re-run the Rscript command from step 1.
 
 2. Build and run.
 
