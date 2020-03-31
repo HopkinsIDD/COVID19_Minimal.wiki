@@ -38,7 +38,7 @@ git branch dataseed # For now, switch to the dataseed branch
 install.packages("splines2")
 install.packages("nnls")
 devtools::install_github("HopkinsIDD/covidImportation",ref="v1.0")
-``` 
+```
 
 # Generate geodata.csv and mobility.txt
 
@@ -49,6 +49,9 @@ devtools::install_github("HopkinsIDD/covidImportation",ref="v1.0")
 3. `python3 build-model-input.py`
 4. Check the geodata.csv. If the geoids end in ".0", remove the ".0".
 
+# Edit the config
+
+**TODO**
 
 # Build and run
 
