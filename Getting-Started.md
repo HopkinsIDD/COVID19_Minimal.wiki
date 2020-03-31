@@ -37,9 +37,7 @@ cd ..
 5. For now, the Docker container needs some extra R things installed. Run these commands in R:
 
 ```
-install.packages("splines2")
-install.packages("nnls")
-devtools::install_github("HopkinsIDD/covidImportation",ref="v1.0")
+devtools::install_github("HopkinsIDD/covidImportation",ref="v1.2")
 ```
 
 # Generate geodata.csv and mobility.txt
