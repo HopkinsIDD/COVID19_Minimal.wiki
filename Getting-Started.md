@@ -112,11 +112,11 @@ Tada! The data that you are looking for should be in csv's in the folders `model
 
 `mkdir report`
 
-2. In R, make the initial R markdown by running
+2. In R, make the initial R markdown (.Rmd) by running the following command. When it opens an editor to the .Rmd, save and exit.
 
 `rmarkdown::draft("report/HI_report.Rmd",template="state_report",package="report.generation")`
 
-3. Edit the R markdown.
+3. Edit the R markdown. In this case, report/HI_report.Rmd.
 
 * Replace "[STATE POSTAL CODE  HERE]" with "HI".
 * On the following line, replace "../.." with the path from the R markdown to the spatial repo folder. In this case, replace with "../.." with  ".."
