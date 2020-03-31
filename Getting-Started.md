@@ -32,7 +32,7 @@ git branch dataseed # For now, switch to the dataseed branch
 
 `cd covidsp`
 
-5. The Docker container needs some extra R things installed right now. Run these commands in an R prompt.
+5. For now, the Docker container needs some extra R things installed. Run these commands in R:
 
 ```
 install.packages("splines2")
@@ -60,14 +60,11 @@ devtools::install_github("HopkinsIDD/covidImportation",ref="v1.0")
 
 Run the following in R to install and re-run the Rscript command above.
 ```
-R
 devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/covidcommon')
 devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/hospitalization')
 # When prompted "Enter one or more numbers, or an empty line to skip updates:" hit <Enter>
 # For now, the report_generation package does not install. But it should eventually. It can be skipped for now.
 devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/report_generation')
-q()
-Save workspace image? [y/n/c]: n
 ```
 
 2. Build and run.
