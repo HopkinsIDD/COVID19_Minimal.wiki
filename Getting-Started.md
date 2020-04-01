@@ -84,9 +84,21 @@ There are several tags in the config like `<Your State Postal Code>`.  Fill thes
 
 ## Case 2 - Not modeling a US state
 
-Instead of adding to the config, you will want to remove.  The `importation` section of the report is state specifc, and will need to be removed.  Similarly, `seeding::method FolderDraw` relies on the importation process and will not be run.  Instead, you will need to use `seeding::method` PoissonDistributed, and specify a lambda_file.  This repository has an example seeding::lambda_file `data/minimal/seeding.csv`.
+Remove or comment out the following sections:
 
-The file referenced by `seeding::lambda_file`, should have three columns, `place` with the geoid of the seeded case, `date` the date that the case occurs, and `amount` the percentage of the population that are infected.  These numbers are then provided to a poisson distribution to determine the actual number of imported cases.
+* `importation` - specific to states
+* `seeding::method FolderDraw` - relies on the importation process and will not be run.
+
+Uncomment out `seeding::method` PoissonDistributed and specify a lambda_file.
+
+### lambda_file
+
+The COVID19_Minimal repository has an example seeding::lambda_file `data/minimal/seeding.csv`.
+
+It should have three columns to provide to a poisson distribution to determine the actual number of imported cases.:
+1. `place` - the geoid of the seeded case
+2. `date` - the date that the case occurs
+3. `amount` - the percentage of the population that are infected
 
 
 # Build and run
