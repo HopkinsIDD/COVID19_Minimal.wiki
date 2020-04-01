@@ -24,7 +24,7 @@ cd ..
 
 2. Pull the docker image from hub.docker.com. You'll only have to do this the first time.
 
-`docker pull shahsam/covidscenariopipeline:latest`
+`docker pull hopkinsidd/covidscenariopipeline:latest`
 
 3. Run the docker container with your current directory mounted as /home/app/covidsp
 
