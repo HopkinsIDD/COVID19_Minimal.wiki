@@ -36,6 +36,8 @@ cd ..
 
 5. For now, the Docker container needs some extra R things installed. Run these commands in R:
 
+If there's a prompt `Enter one or more numbers, or an empty line to skip updates:`, just hit <Enter>.
+
 ```
 devtools::install_github("HopkinsIDD/covidImportation",ref="v1.2")
 devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', subdir='R/pkgs/covidcommon')
