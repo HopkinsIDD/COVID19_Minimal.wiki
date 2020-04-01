@@ -38,6 +38,9 @@ cd ..
 
 ```
 devtools::install_github("HopkinsIDD/covidImportation",ref="v1.2")
+devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', subdir='R/pkgs/covidcommon')
+devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', subdir='R/pkgs/hospitalization')
+devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', subdir='R/pkgs/report_generation')
 ```
 
 # Generate geodata.csv and mobility.txt
@@ -93,39 +96,26 @@ The file referenced by `seeding::lambda_file`, should have three columns, `place
 
 `Rscript make_makefile.R`
 
-2. If you get a message like: `Error in loadNamespace(name) : there is no package called ‘covidcommon’`
-
-Run the following in R to install.
-
-When prompted "Enter one or more numbers, or an empty line to skip updates: " hit `<Enter>`.
-```
-devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/covidcommon')
-devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/hospitalization')
-devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', ref='dataseed', subdir='R/pkgs/report_generation')
-```
-
-Re-run the Rscript command from step 1.
-
-3. Make a report directory just to keep things organized.
+2. Make a report directory just to keep things organized.
 
 `mkdir report`
 
-4. In R, make the initial R markdown (.Rmd) by running the following command. When it opens an editor to the .Rmd, save and exit.
+3. In R, make the initial R markdown (.Rmd) by running the following command. When it opens an editor to the .Rmd, save and exit.
 
 `rmarkdown::draft("report/HI_report.Rmd",template="state_report",package="report.generation")`
 
-5. Edit the .Rmd. In this case, report/HI_report.Rmd.
+4. Edit the .Rmd. In this case, report/HI_report.Rmd.
 
 * Replace "[STATE POSTAL CODE  HERE]" with "HI".
 * Find the line listed below and replace "../.." with the path from the .Rmd to the spatial repo folder. In this case, replace with "../.." with  ".."
 
 `knitr::opts_knit$set(root.dir = "../..") ##Assumes we are in a subdirectory of notebooks`
 
-6. Write the render line into compile_Rmd.R. (compile_Rmd.R is later used by fancy automation.)
+5. Write the render line into compile_Rmd.R. (compile_Rmd.R is later used by fancy automation.)
 
 `echo 'rmarkdown::render("report/HI_report.Rmd")' >compile_Rmd.R`
 
-7. Build and run.
+6. Build and run.
 
 `make`
 
