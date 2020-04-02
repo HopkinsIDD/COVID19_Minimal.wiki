@@ -17,21 +17,25 @@ git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
 
 # Run Docker Image
 
-1. Make sure your Docker service is running and you are in the docker group. If you are not in the docker group, you will need to put sudo in front of the docker commands.
+1. Go to the Docker Hub website (https://hub.docker.com) and create an account.
 
-2. Pull the docker image from hub.docker.com. You'll only have to do this the first time.
+2. Download, install, and run Docker Desktop to start the Docker service on your computer.
+
+3. Open a terminal. For the following commands, if you run into permissions problems, you will need to put sudo in front of the docker commands in this section.
+
+4. Pull the docker image from hub.docker.com. You'll only have to do this the first time.
 
 `docker pull hopkinsidd/covidscenariopipeline:latest`
 
-3. Run the docker container with your current directory mounted as /home/app/covidsp
+5. Run the docker container with your current directory mounted as /home/app/covidsp
 
 `docker run -it --rm -v "$(pwd)":/home/app/covidsp shahsam/covidscenariopipeline`
 
-4. You are now in the docker container in /home/app. The files from the directory you ran step #3 from are in /home/app/covidsp. You should edit files from your local machine and run scripts from this docker container.
+6. You are now in the docker container in /home/app. The files from the directory you ran step #3 from are in /home/app/covidsp. You should edit files from your local machine and run scripts from this docker container.
 
 `cd covidsp`
 
-5. For now, the Docker container needs some extra R things installed. Run these commands in R:
+7. For now, the Docker container needs some extra R things installed. Run these commands in R:
 
 If there's a prompt `Enter one or more numbers, or an empty line to skip updates:`, just hit <Enter>.
 
