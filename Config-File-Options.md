@@ -36,19 +36,19 @@ These global configuration options (typically) sit at the top of the configurati
 
 ## `spatial_setup`
 
-| Config Item    | Required?    | Type/Format | 
-|----------------|--------------|-------|
-| base_path      | **required** | string |
-| setup_name     | **required** | date |
-| geodata        | **required** | date |
-| shapefile_name | optional | path to file |
-| shapefile      | optional | path to file. Same as shapefile_name? |
-| mobility       | **required** | path to file |
-| pop nodes      | **required** | string |
-| nodenames      | **required** | string |
-| census_year    | optional | string |
-| modeled_states | optional | list of US postal codes | 
-| include_in_report | optional | string |
+| Config Item       | Required?    | Type/Format | 
+|-------------------|--------------|-------|
+| base_path         | **required** | string |
+| setup_name        | **required** | date |
+| geodata           | **required** | date |
+| mobility          | **required** | path to file |
+| pop nodes         | **required** | string |
+| nodenames         | **required** | string |
+| census_year       | optional     | string |
+| modeled_states    | optional     | list of US postal codes | 
+| include_in_report | optional     | string |
+| shapefile_name    | optional     | path to file |
+| shapefile         | optional     | path to file; identical to shapefile_name |
 
 ## `importation`
 
@@ -76,15 +76,15 @@ If you wish to include it, here are the options.
 
 | Config Item            | Required?    | Type/Format | 
 |------------------------|--------------|-------|
-| incub_mean_log         | **required** | string |
-| incub_sd_log           | **required** | date |
-| inf_period_nohosp_mean | **required** | date |
-| inf_period_nohosp_sd   | **required** | path to file |
-| inf_period_hosp_shape  | **required** | float |
-| inf_period_hosp_scale  | **required** | path to file |
-| p_report_source        | **required** | string |
-| shift_incid_days       | **required** | string |
-| delta                  | **required** | string |
+| incub_mean_log         | **required** | |
+| incub_sd_log           | **required** | |
+| inf_period_nohosp_mean | **required** | |
+| inf_period_nohosp_sd   | **required** | |
+| inf_period_hosp_shape  | **required** | |
+| inf_period_hosp_scale  | **required** | |
+| p_report_source        | **required** | |
+| shift_incid_days       | **required** | |
+| delta                  | **required** | |
 
 ## `seeding`
 
@@ -196,6 +196,41 @@ seir:
 ```
 
 ## `hospitalization`
+
+| Config Item               | Required?    | Type/Format     | 
+|---------------------------|--------------|-----------------|
+| paths::output_path        | **required** | path to folder  |
+| parameters::time_hosp     | **required** | |
+| parameters::time_disch    | **required** | |
+| parameters::time_death    | **required** | |
+| parameters::time_ICU      | **required** | |
+| parameters::time_ICUdur   | **required** | |
+| parameters::time_vent     | **required** | |
+| parameters::p_death       | **required** | probability      |
+| parameters::p_death_names | **required** | probability      |
+| parameters::p_death_rate  | **required** | probability      |
+| parameters::p_ICU         | **required** | probability      |
+| parameters::p_vent        | **required** | probability      |
+
+### Example
+
+```
+hospitalization:
+  paths:
+    output_path: hospitalization
+  parameters:
+    time_hosp: [1.23, 0.79]
+    time_disch: [log(11.5), log(1.22)]
+    time_death: [log(11.25), log(1.15)]
+    time_ICU: [log(8.25), log(2.2)]
+    time_ICUdur: [log(16), log(2.96)]
+    time_vent: [log(10.5), log((10.5-8)/1.35)]
+    p_death: [.0025, .005, .01]
+    p_death_names: ["low","med","high"]
+    p_death_rate: 0.1
+    p_ICU: 0.32
+    p_vent: 0.15
+```
 
 ## `report`
 
