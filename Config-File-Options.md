@@ -7,6 +7,14 @@ This page is under construction.
 * date is <year>-<month>-<day>. Ex) 2020-01-31
 * boolean is either "TRUE" or "FALSE"
 * probability is a float between 0 and 1
+* distribution is the following config structure:
+
+| Config Item     | Required?                  | Type/Format             | 
+|-----------------|----------------------------|-------------------------|
+| distribution    | **required**               | "fixed" or "uniform"    |
+| value           | **required** for "fixed"   | fraction or probability |
+| low             | **required** for "uniform" | fraction or probability |
+| high            | **required** for "uniform" | fraction probability    |
 
 # Sections
 
@@ -44,15 +52,13 @@ These global configuration options (typically) sit at the top of the configurati
 
 ## `importation`
 
-The `importation` section is optional.
-
-For more information on this section, see the [covidImportation package](https://github.com/HopkinsIDD/covidImportation).
+This section is optional. It is used by the [covidImportation package](https://github.com/HopkinsIDD/covidImportation) to import data for the United States.
 
 If you wish to include it, here are the options.
 
 | Config Item                   | Required?    | Type/Format | 
-|-------------------------------|--------------|-------|
-| census_api_key                | **required** | string |
+|-------------------------------|--------------|-------------|
+| census_api_key                | **required** | string      |
 | travel_dispersion             | **required** | |
 | maximum_destinations          | **required** | |
 | dest_type                     | **required** |  |
@@ -68,17 +74,17 @@ If you wish to include it, here are the options.
 
 ### `importation::param_list`
 
-| Config Item    | Required?    | Type/Format | 
-|----------------|--------------|-------|
-| incub_mean_log      | **required** | string |
-| incub_sd_log     | **required** | date |
-| inf_period_nohosp_mean        | **required** | date |
-| inf_period_nohosp_sd | **required** | path to file |
-| inf_period_hosp_shape      | **required** | float |
-| inf_period_hosp_scale       | **required** | path to file |
-| p_report_source      | **required** | string |
-| shift_incid_days      | **required** | string |
-| delta    | **required** | string |
+| Config Item            | Required?    | Type/Format | 
+|------------------------|--------------|-------|
+| incub_mean_log         | **required** | string |
+| incub_sd_log           | **required** | date |
+| inf_period_nohosp_mean | **required** | date |
+| inf_period_nohosp_sd   | **required** | path to file |
+| inf_period_hosp_shape  | **required** | float |
+| inf_period_hosp_scale  | **required** | path to file |
+| p_report_source        | **required** | string |
+| shift_incid_days       | **required** | string |
+| delta                  | **required** | string |
 
 ## `seeding`
 
@@ -95,31 +101,27 @@ Folder Draw is required if the importation section is present and requires `fold
 
 ## `interventions`
 
-| Config Item | Required?                    | Type/Format                   | 
-|-------------|------------------------------|-------------------------------|
-| scenarios   | **required**                 | list of strings               |
-| settings    | **required** for FolderDraw  | See section below             |
+This is the heart of the model, which allows the user to specify customizable intervention scenarios.
 
+| Config Item | Required?    | Type/Format                               | 
+|-------------|--------------|-------------------------------------------|
+| scenarios   | **required** | list of strings corresponding to settings |
+| settings    | **required** | See section below                         |
 
-### `interventions::settings`
+`scenarios` specifies which settings to run. This does not need to include all the defined settings.
+### `interventions::settings::<SettingName>`
 
-Each string in `scenarios` should have a corresponding setting in `settings`.
+Each string in `scenarios` should have a corresponding named setting in `settings`.
 
-| Config Item | Required?                    | Type/Format                   | 
-|-------------|------------------------------|-------------------------------|
-| template    | **required**                 | "ReduceR0" or "Stacked"       |
-| period_start_date    | **required**   | date between global `start_date` and `end_date`              |
-| period_end_date | **required** | date between global `start_date` and `end_date` |
-| value | **required** | See section below |
+Right now, there are only two types of templates: ReduceR0 and Stacked. <TODO: Describe ReduceR0> Stacked allows you to combine other settings together in one run.
 
-#### `value` Distributions
-
-| Config Item     | Required?                  | Type/Format          | 
-|-----------------|----------------------------|----------------------|
-| distribution    | **required**               | "fixed" or "uniform" |
-| value           | **required** for "fixed"   | probability          |
-| low             | **required** for "uniform" | probability          |
-| high            | **required** for "uniform" | probability          |
+| Config Item       | Required?                 | Type/Format                                     | 
+|-------------------|---------------------------|-------------------------------------------------|
+| template          | **required**              | "ReduceR0" or "Stacked"                         |
+| period_start_date | **required** for ReduceR0 | date between global `start_date` and `end_date` |
+| period_end_date   | **required** for ReduceR0 | date between global `start_date` and `end_date` |
+| value             | **required** for ReduceR0 | distribution                               |
+| scenarios         | **required** for Stacked  | list of strings corresponding to other settings |
 
 ### Example
 
@@ -170,6 +172,28 @@ interventions:
 
 ## `seir`
 
+| Config Item       | Required?    | Type/Format             | 
+|-------------------|--------------|-------------------------|
+| parameters::sigma | **required** | fraction or probability |
+| parameters::gamma | **required** | distribution            |
+| parameters::R0s   | **required** | distribution            |
+
+
+### Example
+
+```
+seir:
+  parameters:
+    sigma: 1 / 5.2
+    gamma:
+      distribution: uniform
+      low: 1 / 6
+      high: 1 / 2.6
+    R0s:
+      distribution: uniform
+      low: 3.5
+      high: 4
+```
 
 ## `hospitalization`
 
