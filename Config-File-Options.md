@@ -1,27 +1,47 @@
 This page is under construction.
 
-# Header
+# Type/Formats
 
+The format of date is <year>-<month>-<day>. Ex) 2020-01-31
 
+# Sections
 
-# spatial_setup
+## Global Header
 
+<Insert Example>
 
-# importation
+These global configuration options (typically) sit at the top of the configuration file.
+
+| Config Item | Required?    | Type/Format | 
+|-------------|--------------|-------|
+| name        | **required** | string |
+| start_date  | **required** | date |
+| end_date    | **required** | date |
+| nsimulations | **required** | int |
+| dt | **required** | float |
+| dynfilter_path | optional | path to file |
+| report_location_name | optional | string | 
+
+## `spatial_setup`
+
+## `importation`
 
 The `importation` section is optional.
 
 If you wish to include it, here are the options.
 
-# seeding
+## `seeding`
 
-# interventions
 
-# seir
+## `interventions`
 
-# hospitalization
 
-# report
+## `seir`
+
+
+## `hospitalization`
+
+## `report`
 
 The `report` section is optional.
 
