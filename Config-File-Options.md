@@ -128,46 +128,29 @@ Right now, there are only two types of templates: ReduceR0 and Stacked. <TODO: D
 ```
 interventions:
   scenarios:
-    - Uncontrolled
-    - MD_SocialDistancing
-    - SocialDistancing_Testing
+    - None
+    - Scenario1
   settings:
-    Uncontrolled:
+    None:
       template: ReduceR0
-      period_start_date: 2020-03-19
-      period_end_date: 2020-05-14   
+      period_start_date: 2020-04-01
+      period_end_date: 2020-05-15
       value:
         distribution: fixed
         value: 0
-    MD_SocialDistancing:
+    Wuhan:
       template: ReduceR0
-      period_start_date: 2020-03-19
-      period_end_date: 2020-05-14
+      period_start_date: 2020-04-01
+      period_end_date: 2020-05-15
       value:
         distribution: uniform
-        low: .30
-        high: .40
-    Influenza1918Partial:
-      template: ReduceR0
-      period_start_date: 2020-03-19
-      period_end_date: 2020-05-14
-      value:
-        distribution: uniform
-        low: .44
-        high: .65
-    TestIsolatePartial:
-      template: ReduceR0
-      period_start_date: 2020-05-15
-      period_end_date: 2020-12-31
-      value:
-        distribution: uniform
-        low: .48
-        high: .76
-    SocialDistancing_Testing:
+        low: .14
+        high: .33
+    Scenario1:
       template: Stacked
       scenarios:
-        - Influenza1918Partial
-        - TestIsolatePartial
+        - Wuhan
+        - None
 ```
 
 ## `seir`
@@ -237,3 +220,32 @@ hospitalization:
 The `report` section is optional.
 
 If you wish to include it, here are the options.
+
+| Config Item                       | Required?    | Type/Format     | 
+|-----------------------------------|--------------|-----------------|
+| data_settings::pop_year           | | path to folder  |
+| plot_settings::plot_intervention  | | boolean|
+| formatting::scenario_labels_short | | list of strings, one for each scenario in `interventions::settings` |
+| formatting::scenario_labels       | | list of strings, one for each scenario in `interventions::settings` |
+| formatting::scenario_colors       | | list of strings, one for each scenario in `interventions::settings` |
+| formatting::pdeath_labels         | | list of strings |
+| formatting::display_dates         | | list of dates |
+
+### Example
+
+```
+report:
+  data_settings:
+    pop_year: 2018
+  plot_settings:
+    plot_intervention: TRUE
+  formatting:
+    scenario_labels_short: ["UC", "MI", "MO"]
+    scenario_labels:
+      - Uncontrolled
+      - Mild social distancing
+      - Moderate Social Distancing
+    scenario_colors: ["#D95F02", "#1B9E77", "#7570B3"]
+    pdeath_labels: ["0.25% IFR", "0.5% IFR", "1% IFR"]
+    display_dates: ["2020-04-01", "2020-05-01", "2020-06-01", "2020-07-01", "2020-08-01", "2020-09-01"]
+```
