@@ -32,6 +32,7 @@ These global configuration options typically sit at the top of the configuration
 
 | Item                 | Required?    | Type/Format | 
 |----------------------|--------------|-------|
+| file_is_unedited     | **required** to not be there | Remove it! |
 | name                 | **required** | string |
 | start_date           | **required** | date |
 | end_date             | **required** | date |
@@ -39,7 +40,6 @@ These global configuration options typically sit at the top of the configuration
 | dt                   | **required** | float |
 | dynfilter_path       | optional | path to file |
 | report_location_name | optional | string | 
-| file_is_unedited     | **required** to not be there | Remove it! |
 
 [Insert Example]
 
