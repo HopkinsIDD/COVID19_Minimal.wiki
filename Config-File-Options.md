@@ -193,13 +193,13 @@ seir:
 
 | Config Item               | Required?    | Type/Format     | 
 |---------------------------|--------------|-----------------|
-| paths::output_path        | **required** | path to folder  |
-| parameters::time_hosp     | **required** | |
-| parameters::time_disch    | **required** | |
-| parameters::time_death    | **required** | |
-| parameters::time_ICU      | **required** | |
-| parameters::time_ICUdur   | **required** | |
-| parameters::time_vent     | **required** | |
+| paths::output_path        | **required** | path to folder |
+| parameters::time_hosp     | **required** | Two numbers (log mean, log sd) |
+| parameters::time_disch    | **required** | Two numbers (log mean, log sd) |
+| parameters::time_death    | **required** | Two numbers (log mean, log sd) |
+| parameters::time_ICU      | **required** | Two numbers (log mean, log sd) |
+| parameters::time_ICUdur   | **required** | Two numbers (log mean, log sd) |
+| parameters::time_vent     | **required** | Two numbers (log mean, log sd) |
 | parameters::p_death       | **required** | probability      |
 | parameters::p_death_names | **required** | probability      |
 | parameters::p_death_rate  | **required** | probability      |
@@ -235,7 +235,7 @@ If you wish to include it, here are the options.
 | Config Item                       | Required?    | Type/Format     | 
 |-----------------------------------|--------------|-----------------|
 | data_settings::pop_year           | | path to folder  |
-| plot_settings::plot_intervention  | | boolean|
+| plot_settings::plot_intervention  | | boolean |
 | formatting::scenario_labels_short | | list of strings; one for each scenario in `interventions::scenarios` |
 | formatting::scenario_labels       | | list of strings; one for each scenario in `interventions:: scenarios ` |
 | formatting::scenario_colors       | | list of strings; one for each scenario in `interventions:: scenarios ` |
