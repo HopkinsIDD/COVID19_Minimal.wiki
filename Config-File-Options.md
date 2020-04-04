@@ -47,17 +47,17 @@ These global configuration options typically sit at the top of the configuration
 
 | Config Item       | Required?    | Type/Format | 
 |-------------------|--------------|-------|
-| base_path         | **required** | string |
-| setup_name        | **required** | date |
-| geodata           | **required** | date |
-| mobility          | **required** | path to file |
+| base_path         | **required** | path to folder |
+| setup_name        | **required** | string |
+| geodata           | **required** | path to file relative to base_path |
+| mobility          | **required** | path to file relative to base_path |
 | pop nodes         | **required** | string |
 | nodenames         | **required** | string |
-| census_year       | optional     | string |
+| census_year       | optional     | integer (year) |
 | modeled_states    | optional     | list of US postal codes | 
-| include_in_report | optional     | string |
-| shapefile_name    | optional     | path to file |
-| shapefile         | optional     | path to file; identical to shapefile_name |
+| include_in_report | optional     | boolean |
+| shapefile_name    | optional     | path to file relative to base_path |
+| shapefile         | optional     | path to file relative to base_path; identical to shapefile_name |
 
 ## `importation`
 
@@ -68,17 +68,17 @@ If you wish to include it, here are the options.
 | Config Item                   | Required?    | Type/Format | 
 |-------------------------------|--------------|-------------|
 | census_api_key                | **required** | string      |
-| travel_dispersion             | **required** | |
-| maximum_destinations          | **required** | |
-| dest_type                     | **required** |  |
-| dest_country                  | **required** |  |
-| aggregate_to                  | **required** |  |
+| travel_dispersion             | **required** | number |
+| maximum_destinations          | **required** | integer |
+| dest_type                     | **required** | categorical |
+| dest_country                  | **required** | string (Country) |
+| aggregate_to                  | **required** | categorical |
 | cache_work                    | **required** | boolean |
 | update_case_data              | **required** | boolean |
 | draw_travel_from_distribution | **required** | boolean |
 | print_progress                | **required** | boolean |
-| travelers_threshold           | **required** | | 
-| airport_cluster_distance      | **required** | |
+| travelers_threshold           | **required** | integer | 
+| airport_cluster_distance      | **required** | numeric |
 | param_list                    | **required** | See section below |
 
 ### `importation::param_list`
@@ -149,14 +149,14 @@ interventions:
       value:
         distribution: fixed
         value: 0
-    Wuhan:
+    April_WuhanLike:
       template: ReduceR0
       period_start_date: 2020-04-01
       period_end_date: 2020-05-15
       value:
         distribution: uniform
-        low: .14
-        high: .33
+        low: .81
+        high: .89
     Scenario1:
       template: Stacked
       scenarios:
