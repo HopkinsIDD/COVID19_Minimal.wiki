@@ -236,9 +236,9 @@ If you wish to include it, here are the options.
 |-----------------------------------|--------------|-----------------|
 | data_settings::pop_year           | | path to folder  |
 | plot_settings::plot_intervention  | | boolean|
-| formatting::scenario_labels_short | | list of strings, one for each scenario in `interventions::scenarios` |
-| formatting::scenario_labels       | | list of strings, one for each scenario in `interventions:: scenarios ` |
-| formatting::scenario_colors       | | list of strings, one for each scenario in `interventions:: scenarios ` |
+| formatting::scenario_labels_short | | list of strings; one for each scenario in `interventions::scenarios` |
+| formatting::scenario_labels       | | list of strings; one for each scenario in `interventions:: scenarios ` |
+| formatting::scenario_colors       | | list of strings; one for each scenario in `interventions:: scenarios ` |
 | formatting::pdeath_labels         | | list of strings |
 | formatting::display_dates         | | list of dates |
 
