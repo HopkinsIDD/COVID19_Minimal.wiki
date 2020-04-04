@@ -24,6 +24,20 @@ These global configuration options (typically) sit at the top of the configurati
 
 ## `spatial_setup`
 
+| Config Item    | Required?    | Type/Format | 
+|----------------|--------------|-------|
+| base_path      | **required** | string |
+| setup_name     | **required** | date |
+| geodata        | **required** | date |
+| shapefile_name | **required** | path to file |
+| shapefile      | **required** | path to file |
+| mobility       | **required** | path to file |
+| pop nodes      | **required** | string |
+| nodenames      | **required** | string |
+| census_year    | optional | string |
+| modeled_states | optional | string | 
+| include_in_report | optional | string |
+
 ## `importation`
 
 The `importation` section is optional.
