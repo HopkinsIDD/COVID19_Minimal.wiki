@@ -2,37 +2,46 @@ This page is under construction.
 
 # Overview
 
+The config file config.yml controls all of the options currently available. This file has a tabbed outline structure. We will refer to keys using their full position in the outline.  For example, we denote
+```
+spatial_setup:
+  ...
+  geodata: minimal
+```
+as `spatial_setup::geodata` having a value of `minimal`
+
 # Type/Formats
 
-* date is <year>-<month>-<day>. Ex) 2020-01-31
+* date is [year]-[month]-[day]. Ex) 2020-01-31
 * boolean is either "TRUE" or "FALSE"
 * probability is a float between 0 and 1
 * distribution is the following config structure:
 
-| Config Item     | Required?                  | Type/Format             | 
+| Item            | Required?                  | Type/Format             | 
 |-----------------|----------------------------|-------------------------|
 | distribution    | **required**               | "fixed" or "uniform"    |
-| value           | **required** for "fixed"   | fraction or probability |
-| low             | **required** for "uniform" | fraction or probability |
-| high            | **required** for "uniform" | fraction probability    |
+| value           | required for "fixed"       | fraction or probability |
+| low             | required for "uniform"     | fraction or probability |
+| high            | required for "uniform"     | fraction probability    |
 
 # Sections
 
 ## Global Header
 
-<Insert Example>
+These global configuration options typically sit at the top of the configuration file.
 
-These global configuration options (typically) sit at the top of the configuration file.
-
-| Config Item | Required?    | Type/Format | 
-|-------------|--------------|-------|
-| name        | **required** | string |
-| start_date  | **required** | date |
-| end_date    | **required** | date |
-| nsimulations | **required** | int |
-| dt | **required** | float |
-| dynfilter_path | optional | path to file |
+| Item                 | Required?    | Type/Format | 
+|----------------------|--------------|-------|
+| name                 | **required** | string |
+| start_date           | **required** | date |
+| end_date             | **required** | date |
+| nsimulations         | **required** | int |
+| dt                   | **required** | float |
+| dynfilter_path       | optional | path to file |
 | report_location_name | optional | string | 
+| file_is_unedited     | **required** to not be there | Remove it! |
+
+[Insert Example]
 
 ## `spatial_setup`
 
@@ -92,36 +101,38 @@ There are two different seeding methods: FolderDraw and PoissonDraw.
 
 Folder Draw is required if the importation section is present and requires `folder_path`. Otherwise, put PoissonDraw, which requires `lambda_file`.
 
-| Config Item | Required?                    | Type/Format                   | 
-|-------------|------------------------------|-------------------------------|
-| method      | **required**                 | "FolderDraw" or "PoissonDraw" |
-| folder_path | **required** for FolderDraw  | path to folder                |
-| lambda_file | **required** for PoissonDraw | path to file                  |
+| Config Item | Required?                | Type/Format                   | 
+|-------------|--------------------------|-------------------------------|
+| method      | **required**             | "FolderDraw" or "PoissonDraw" |
+| folder_path | required for FolderDraw  | path to folder                |
+| lambda_file | required for PoissonDraw | path to file                  |
 
 
 ## `interventions`
 
-This is the heart of the model, which allows the user to specify customizable intervention scenarios.
+This section lets you  specify custom intervention scenarios.
 
-| Config Item | Required?    | Type/Format                               | 
-|-------------|--------------|-------------------------------------------|
-| scenarios   | **required** | list of strings corresponding to settings |
-| settings    | **required** | See section below                         |
+`scenarios` specifies which settings to run. This does not need to include all items defined in `settings`.
 
-`scenarios` specifies which settings to run. This does not need to include all the defined settings.
-### `interventions::settings::<SettingName>`
+| Config Item | Required?    | Type/Format                      | 
+|-------------|--------------|----------------------------------|
+| scenarios   | **required** | list of strings of setting names |
+| settings    | **required** | See section below                |
+
+
+### `interventions::settings::[setting_name]`
 
 Each string in `scenarios` should have a corresponding named setting in `settings`.
 
 Right now, there are only two types of templates: ReduceR0 and Stacked. <TODO: Describe ReduceR0> Stacked allows you to combine other settings together in one run.
 
-| Config Item       | Required?                 | Type/Format                                     | 
-|-------------------|---------------------------|-------------------------------------------------|
-| template          | **required**              | "ReduceR0" or "Stacked"                         |
-| period_start_date | **required** for ReduceR0 | date between global `start_date` and `end_date` |
-| period_end_date   | **required** for ReduceR0 | date between global `start_date` and `end_date` |
-| value             | **required** for ReduceR0 | distribution                               |
-| scenarios         | **required** for Stacked  | list of strings corresponding to other settings |
+| Item              | Required?             | Type/Format                                     | 
+|-------------------|-----------------------|-------------------------------------------------|
+| template          | **required**          | "ReduceR0" or "Stacked"                         |
+| period_start_date | required for ReduceR0 | date between global `start_date` and `end_date` |
+| period_end_date   | required for ReduceR0 | date between global `start_date` and `end_date` |
+| value             | required for ReduceR0 | distribution                                    |
+| scenarios         | required for Stacked  | list of strings of setting names                |
 
 ### Example
 
