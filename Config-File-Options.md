@@ -1,9 +1,12 @@
 This page is under construction.
 
+# Overview
+
 # Type/Formats
 
-The format of date is <year>-<month>-<day>. Ex) 2020-01-31
-booleans are either "TRUE" or "FALSE"
+* date is <year>-<month>-<day>. Ex) 2020-01-31
+* boolean is either "TRUE" or "FALSE"
+* probability is a float between 0 and 1
 
 # Sections
 
@@ -30,8 +33,8 @@ These global configuration options (typically) sit at the top of the configurati
 | base_path      | **required** | string |
 | setup_name     | **required** | date |
 | geodata        | **required** | date |
-| shapefile_name | **required** | path to file |
-| shapefile      | **required** | path to file |
+| shapefile_name | optional | path to file |
+| shapefile      | optional | path to file. Same as shapefile_name? |
 | mobility       | **required** | path to file |
 | pop nodes      | **required** | string |
 | nodenames      | **required** | string |
@@ -92,6 +95,78 @@ Folder Draw is required if the importation section is present and requires `fold
 
 ## `interventions`
 
+| Config Item | Required?                    | Type/Format                   | 
+|-------------|------------------------------|-------------------------------|
+| scenarios   | **required**                 | list of strings               |
+| settings    | **required** for FolderDraw  | See section below             |
+
+
+### `interventions::settings`
+
+Each string in `scenarios` should have a corresponding setting in `settings`.
+
+| Config Item | Required?                    | Type/Format                   | 
+|-------------|------------------------------|-------------------------------|
+| template    | **required**                 | "ReduceR0" or "Stacked"       |
+| period_start_date    | **required**   | date between global `start_date` and `end_date`              |
+| period_end_date | **required** | date between global `start_date` and `end_date` |
+| value | **required** | See section below |
+
+#### `value` Distributions
+
+| Config Item     | Required?                  | Type/Format          | 
+|-----------------|----------------------------|----------------------|
+| distribution    | **required**               | "fixed" or "uniform" |
+| value           | **required** for "fixed"   | probability          |
+| low             | **required** for "uniform" | probability          |
+| high            | **required** for "uniform" | probability          |
+
+### Example
+
+```
+interventions:
+  scenarios:
+    - Uncontrolled
+    - MD_SocialDistancing
+    - SocialDistancing_Testing
+  settings:
+    Uncontrolled:
+      template: ReduceR0
+      period_start_date: 2020-03-19
+      period_end_date: 2020-05-14   
+      value:
+        distribution: fixed
+        value: 0
+    MD_SocialDistancing:
+      template: ReduceR0
+      period_start_date: 2020-03-19
+      period_end_date: 2020-05-14
+      value:
+        distribution: uniform
+        low: .30
+        high: .40
+    Influenza1918Partial:
+      template: ReduceR0
+      period_start_date: 2020-03-19
+      period_end_date: 2020-05-14
+      value:
+        distribution: uniform
+        low: .44
+        high: .65
+    TestIsolatePartial:
+      template: ReduceR0
+      period_start_date: 2020-05-15
+      period_end_date: 2020-12-31
+      value:
+        distribution: uniform
+        low: .48
+        high: .76
+    SocialDistancing_Testing:
+      template: Stacked
+      scenarios:
+        - Influenza1918Partial
+        - TestIsolatePartial
+```
 
 ## `seir`
 
