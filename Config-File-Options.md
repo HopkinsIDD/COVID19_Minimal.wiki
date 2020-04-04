@@ -46,18 +46,45 @@ These global configuration options typically sit at the top of the configuration
 ## `spatial_setup`
 
 | Config Item       | Required?    | Type/Format | 
-|-------------------|--------------|-------|
+|-------------------|--------------|-------------|
 | base_path         | **required** | path to folder |
 | setup_name        | **required** | string |
-| geodata           | **required** | path to file relative to base_path |
+| geodata           | **required** | path to file relative to `base_path` |
 | mobility          | **required** | path to file relative to base_path |
-| pop nodes         | **required** | string |
+| popnodes         | **required** | string |
 | nodenames         | **required** | string |
 | census_year       | optional     | integer (year) |
 | modeled_states    | optional     | list of US postal codes | 
 | include_in_report | optional     | boolean |
 | shapefile_name    | optional     | path to file relative to base_path |
 | shapefile         | optional     | path to file relative to base_path; identical to shapefile_name |
+
+### `geodata`
+
+* `geodata` is a .csv with column headers, with at least two columns.
+* `nodenames` is the name of a column in `geodata` that specifies the geo IDs of an area. This column must be unique.
+* `popnodes` is the name of a column in `geodata` that specifies the population of the `codenames` column.
+
+We will refer to the number of rows in this file as K.
+
+#### Example
+
+```
+geoid,population,include_in_report
+10001,1000,TRUE
+20002,2000,FALSE
+```
+
+### `mobility`
+
+The `mobility` file is typically a .txt with space-separated values in the shape of a matrix. This matrix is symmetric and of size K x K, with K being the number of rows in `geodata`.
+
+#### Example
+
+```
+0 3
+3 0
+```
 
 ## `importation`
 
