@@ -193,7 +193,7 @@ interventions:
 
 | Config Item        | Required?    | Type/Format             | Description |
 |--------------------|--------------|-------------------------|-------------|
-| parameters:: alpha | optional     | fraction or probability | Percentage of day spent commuting |
+| parameters:: alpha | optional     | fraction or probability | Percentage of day spent commuting; Default is 1.0 |
 | parameters::sigma  | **required** | fraction or probability | |
 | parameters::gamma  | **required** | distribution            | |
 | parameters::R0s    | **required** | distribution            | |
