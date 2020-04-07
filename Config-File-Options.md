@@ -61,11 +61,9 @@ These global configuration options typically sit at the top of the configuration
 
 ### `geodata`
 
-* `geodata` is a .csv with column headers, with at least two columns.
+* `geodata` is a .csv with column headers, with at least two columns: `codenames` and `pop nodes`.
 * `nodenames` is the name of a column in `geodata` that specifies the geo IDs of an area. This column must be unique.
 * `popnodes` is the name of a column in `geodata` that specifies the population of the `codenames` column.
-
-We will refer to the number of rows in this file as K.
 
 #### Example
 
