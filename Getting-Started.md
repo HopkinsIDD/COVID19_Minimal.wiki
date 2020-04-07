@@ -38,6 +38,7 @@ git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
 7. For now, the Docker container needs some local R packages installed. Run this:
 
 `Rscript COVIDScenarioPipeline/local_install.R`
+
 If there's a prompt `Enter one or more numbers, or an empty line to skip updates:`, just hit <Enter>.
 
 # Generate geodata.csv and mobility.txt
