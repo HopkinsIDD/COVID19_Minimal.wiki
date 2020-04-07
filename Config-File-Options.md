@@ -193,11 +193,12 @@ interventions:
 
 ## `seir`
 
-| Config Item       | Required?    | Type/Format             | 
-|-------------------|--------------|-------------------------|
-| parameters::sigma | **required** | fraction or probability |
-| parameters::gamma | **required** | distribution            |
-| parameters::R0s   | **required** | distribution            |
+| Config Item        | Required?    | Type/Format             | Description |
+|--------------------|--------------|-------------------------|-------------|
+| parameters:: alpha | optional     | fraction or probability | Percentage of day spent commuting |
+| parameters::sigma  | **required** | fraction or probability | |
+| parameters::gamma  | **required** | distribution            | |
+| parameters::R0s    | **required** | distribution            | |
 
 
 ### Example
@@ -205,6 +206,7 @@ interventions:
 ```
 seir:
   parameters:
+    alpha: 0.5
     sigma: 1 / 5.2
     gamma:
       distribution: uniform
