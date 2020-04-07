@@ -35,16 +35,10 @@ git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
 
 `cd covidsp`
 
-7. For now, the Docker container needs some extra R things installed. Run these commands in R:
+7. For now, the Docker container needs some local R packages installed. Run this:
 
+`Rscript COVIDScenarioPipeline/local_install.R`
 If there's a prompt `Enter one or more numbers, or an empty line to skip updates:`, just hit <Enter>.
-
-```
-devtools::install_github("HopkinsIDD/covidImportation",ref="v1.2")
-devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', subdir='R/pkgs/covidcommon')
-devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', subdir='R/pkgs/hospitalization')
-devtools::install_github(repo='HopkinsIDD/COVIDScenarioPipeline', subdir='R/pkgs/report_generation')
-```
 
 # Generate geodata.csv and mobility.txt
 
