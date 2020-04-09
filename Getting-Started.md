@@ -56,7 +56,7 @@ Put it in the data folder.
 
 # Edit the config
 
-The config file config.yml controls all of the options currently available. This file has a tabbed outline structure. We will refer to keys using their full position in the outline.  For example, we denote
+The config file config.yml controls all of the options currently available. (See  [this page for more details](https://github.com/HopkinsIDD/COVID19_Minimal/wiki/Config-File-Options).) This file has a tabbed outline structure. We will refer to keys using their full position in the outline.  For example, we denote
 ```
 spatial_setup:
   ...
