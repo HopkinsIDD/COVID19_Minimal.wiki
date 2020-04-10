@@ -34,6 +34,7 @@ On Linux or Mac:
 `docker run -it --rm -v "$(pwd)":/home/app/covidsp hopkinsidd/covidscenariopipeline`
 
 On Windows:
+
 `docker run -it --rm -v %CD%:/home/app/covidsp hopkinsidd/covidscenariopipeline`
 
 6. You are now in the docker container in /home/app. The files from the directory you ran step #3 from are in /home/app/covidsp. You should edit files from your local machine and run scripts from this docker container.
