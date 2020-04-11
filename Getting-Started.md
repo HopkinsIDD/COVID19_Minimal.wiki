@@ -62,7 +62,9 @@ If there's a prompt `Enter one or more numbers, or an empty line to skip updates
 
 # Get shapefile data
 
-Run these commands in R:
+This shapefile must have a GEOID column and be somewhere in the `data` directory.
+
+To retrieve shapefile data for US states from the US census, run these commands in R:
 ```
 config <- covidcommon::load_config("config.yml")
 tidycensus::census_api_key(key = config$importation$census_api_key)
