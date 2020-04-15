@@ -129,7 +129,7 @@ It should have three columns to provide to a poisson distribution to determine t
 `cd notebooks`
 `mkdir HI_today`
 
-3. In R, make the initial R markdown (.Rmd) by running the following command. When it opens an editor to the .Rmd, save and exit.
+3. In R, make the initial R markdown (.Rmd) by running the following command.
 
 `Rscript -e 'rmarkdown::draft("notebooks/HI_today/HI_report.Rmd",template="state_report",package="report.generation",edit=FALSE)'`
 
