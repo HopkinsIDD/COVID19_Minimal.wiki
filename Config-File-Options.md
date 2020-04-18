@@ -30,18 +30,26 @@ as `spatial_setup::geodata` having a value of `minimal`
 
 These global configuration options typically sit at the top of the configuration file.
 
-| Item                 | Required?    | Type/Format | 
+| Item                 | Required?    | Type/Format | Description |
 |----------------------|--------------|-------|
-| file_is_unedited     | **required** to not be there | Remove it! |
-| name                 | **required** | string |
-| start_date           | **required** | date |
-| end_date             | **required** | date |
-| nsimulations         | **required** | int |
-| dt                   | **required** | float |
-| dynfilter_path       | optional | path to file |
-| report_location_name | optional | string | 
+| file_is_unedited     | **required** to not be there | Remove it! | |
+| name                 | **required** | string | typically named after the region/location you are modeling |
+| start_date           | **required** | date | model simulation start date |
+| end_date             | **required** | date | model simulation end date |
+| nsimulations         | **required** | int | number of simulations to run |
+| dt                   | **required** | float | simulation time step in days |
+| dynfilter_path       | optional | path to file | path to filtering text file |
+| report_location_name | optional | string | |
 
-[Insert Example]
+```
+name: Hawaii 
+start_date: 2020-01-31 
+end_date: 2020-12-31 
+nsimulations: 1000
+dt: 0.25
+dynfilter_path: data/Hawaii/filter.txt
+report_location_name: Hawaii
+```
 
 ## `spatial_setup`
 
