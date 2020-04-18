@@ -31,7 +31,7 @@ as `spatial_setup::geodata` having a value of `minimal`
 These global configuration options typically sit at the top of the configuration file.
 
 | Item                 | Required?    | Type/Format | Description |
-|----------------------|--------------|-------|
+|----------------------|--------------|-------------|-------------|
 | file_is_unedited     | **required** to not be there | Remove it! | |
 | name                 | **required** | string | typically named after the region/location you are modeling |
 | start_date           | **required** | date | model simulation start date |
