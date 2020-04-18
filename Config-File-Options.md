@@ -53,27 +53,28 @@ report_location_name: Hawaii
 
 ## `spatial_setup`
 
-| Config Item       | Required?    | Type/Format | 
-|-------------------|--------------|-------------|
-| base_path         | **required** | path to folder |
-| setup_name        | **required** | string |
-| geodata           | **required** | path to file relative to `base_path` |
-| mobility          | **required** | path to file relative to base_path |
-| popnodes         | **required** | string |
-| nodenames         | **required** | string |
-| census_year       | optional     | integer (year) |
-| modeled_states    | optional     | list of US postal codes | 
-| include_in_report | optional     | boolean |
-| shapefile_name    | optional     | path to file relative to base_path |
-| shapefile         | optional     | path to file relative to base_path; identical to shapefile_name |
+| Config Item       | Required?    | Type/Format | Description |
+|-------------------|--------------|-------------|-------------|
+| base_path         | **required** | path to folder | base path for spatial files |
+| setup_name        | **required** | string | spatial folder name |
+| geodata           | **required** | path to file relative to `base_path` | |
+| mobility          | **required** | path to file relative to base_path | |
+| popnodes         | **required** | string | name of population column in geodata |
+| nodenames         | **required** | string | name of location nodes column in geodata |
+| census_year       | optional     | integer (year) | | 
+| modeled_states    | optional     | list of location codes | vector of locations that will be modeled |
+| include_in_report | optional     | boolean | name of boolean column in geodata |
+| shapefile_name    | optional     | path to file relative to base_path | |
+| shapefile         | optional     | path to file relative to base_path; identical to shapefile_name | |
 
 ### `geodata`
 
-* `geodata` is a .csv with column headers, with at least two columns: `codenames` and `pop nodes`.
+* `geodata` is a .csv with column headers, with at least two columns: `nodenames` and `popnodes`.
 * `nodenames` is the name of a column in `geodata` that specifies the geo IDs of an area. This column must be unique.
-* `popnodes` is the name of a column in `geodata` that specifies the population of the `codenames` column.
+* `popnodes` is the name of a column in `geodata` that specifies the population of the `nodenames` column.
+* `include_in_report` is the name of an optional column in `geodata` that specifies which `nodenames` are included in the report. Models may include more locations than simply the location of interest.
 
-#### Example
+#### Example geodata file format
 
 ```
 geoid,population,include_in_report
