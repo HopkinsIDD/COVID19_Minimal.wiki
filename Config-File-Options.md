@@ -147,7 +147,7 @@ If you wish to include it, here are the options.
 
 ```
 importation:
-  census_api_key: <STRING OF API KEY HERE>
+  census_api_key: "fakeapikey00000"
   travel_dispersion: 3
   maximum_destinations: Inf
   dest_type: state
@@ -173,16 +173,51 @@ importation:
 
 ## `seeding` section
 
-There are two different seeding methods: FolderDraw and PoissonDraw.
+There are two different seeding methods: FolderDraw and PoissonDistributed.
 
 Folder Draw is required if the importation section is present and requires `folder_path`. Otherwise, put PoissonDraw, which requires `lambda_file`.
 
 | Config Item | Required?                | Type/Format                   | Description |
 |-------------|--------------------------|-------------------------------|-------------|
-| method      | **required**             | "FolderDraw" or "PoissonDraw" | |
+| method      | **required**             | "FolderDraw" or "PoissonDistributed" | |
 | folder_path | required for FolderDraw  | path to folder                | |
-| lambda_file | required for PoissonDraw | path to file                  | |
+| lambda_file | required for PoissonDistributed | path to file           | |
 
+```
+seeding:
+  method: FolderDraw
+  folder_path: importation/HI/
+```
+or
+```
+seeding:
+  method: PoissonDistributed
+  lambda_file: data/HI/seeding.csv
+```
+
+##`seir` section
+
+This section identifies parameters for the SEIR model.
+
+| Config Item | Required?    | Type/Format    | Description |
+|-------------|--------------|----------------|-------------|
+| sigma       | **required** | numeric        | inverse of the fixed incubation period in days |
+| gamma       | **required** | See section below | |
+| R0s         | **required** | See section below | |       
+
+```
+seir:
+  parameters:
+    sigma: 1 / 5.2
+    gamma:
+      distribution: uniform
+      low: 1 / 6
+      high: 1 / 2.6
+    R0s:
+      distribution: uniform
+      low: 2
+      high: 3
+```
 
 ## `interventions` section
 
