@@ -51,7 +51,7 @@ dynfilter_path: data/Hawaii/filter.txt
 report_location_name: Hawaii
 ```
 
-## `spatial_setup`
+## `spatial_setup` section
 
 | Config Item       | Required?    | Type/Format | Description |
 |-------------------|--------------|-------------|-------------|
@@ -83,7 +83,7 @@ spatial_setup:
   shapefile_name: shp/counties_2010_HI.shp
 ```
 
-### `geodata`
+### `geodata` file
 
 * `geodata` is a .csv with column headers, with at least two columns: `nodenames` and `popnodes`.
 * `nodenames` is the name of a column in `geodata` that specifies the geo IDs of an area. This column must be unique.
@@ -98,7 +98,7 @@ geoid,population,include_in_report
 20002,2000,FALSE
 ```
 
-### `mobility`
+### `mobility` file
 
 The `mobility` file is typically a .txt with space-separated values in the shape of a matrix. This matrix is symmetric and of size K x K, with K being the number of rows in `geodata`.
 
@@ -109,53 +109,53 @@ The `mobility` file is typically a .txt with space-separated values in the shape
 3 0
 ```
 
-## `importation`
+## `importation` (optional) section
 
-This section is optional. It is used by the [covidImportation package](https://github.com/HopkinsIDD/covidImportation) to import data for the United States.
+This section is optional. It is used by the [covidImportation package](https://github.com/HopkinsIDD/covidImportation) to import global air importation data for seeding infections into the United States.
 
 If you wish to include it, here are the options.
 
-| Config Item                   | Required?    | Type/Format | 
-|-------------------------------|--------------|-------------|
-| census_api_key                | **required** | string      |
-| travel_dispersion             | **required** | number |
-| maximum_destinations          | **required** | integer |
-| dest_type                     | **required** | categorical |
-| dest_country                  | **required** | string (Country) |
-| aggregate_to                  | **required** | categorical |
-| cache_work                    | **required** | boolean |
-| update_case_data              | **required** | boolean |
-| draw_travel_from_distribution | **required** | boolean |
-| print_progress                | **required** | boolean |
-| travelers_threshold           | **required** | integer | 
-| airport_cluster_distance      | **required** | numeric |
-| param_list                    | **required** | See section below |
+| Config Item                   | Required?    | Type/Format | Description | 
+|-------------------------------|--------------|-------------|-------------|
+| census_api_key                | **required** | string      | [get an API key](https://api.census.gov/data/key_signup.html)|
+| travel_dispersion             | **required** | number      | |
+| maximum_destinations          | **required** | integer     | |
+| dest_type                     | **required** | categorical | location type |
+| dest_country                  | **required** | string (Country) | |
+| aggregate_to                  | **required** | categorical | location type to aggregate to |
+| cache_work                    | **required** | boolean | |
+| update_case_data              | **required** | boolean | |
+| draw_travel_from_distribution | **required** | boolean | |
+| print_progress                | **required** | boolean | |
+| travelers_threshold           | **required** | integer | include airports with at least the `travelers_threshold` mean daily number of travelers | 
+| airport_cluster_distance      | **required** | numeric | cluster airports within `airport_cluster_distance` km |
+| param_list                    | **required** | See section below | |
 
 ### `importation::param_list`
 
-| Config Item            | Required?    | Type/Format | 
-|------------------------|--------------|-------|
-| incub_mean_log         | **required** | |
-| incub_sd_log           | **required** | |
-| inf_period_nohosp_mean | **required** | |
-| inf_period_nohosp_sd   | **required** | |
-| inf_period_hosp_shape  | **required** | |
-| inf_period_hosp_scale  | **required** | |
-| p_report_source        | **required** | |
-| shift_incid_days       | **required** | |
-| delta                  | **required** | |
+| Config Item            | Required?    | Type/Format | Description |
+|------------------------|--------------|-------------|-------------|
+| incub_mean_log         | **required** | | |
+| incub_sd_log           | **required** | | |
+| inf_period_nohosp_mean | **required** | | |
+| inf_period_nohosp_sd   | **required** | | |
+| inf_period_hosp_shape  | **required** | | |
+| inf_period_hosp_scale  | **required** | | | 
+| p_report_source        | **required** | | |
+| shift_incid_days       | **required** | | |
+| delta                  | **required** | | |
 
-## `seeding`
+## `seeding` section
 
 There are two different seeding methods: FolderDraw and PoissonDraw.
 
 Folder Draw is required if the importation section is present and requires `folder_path`. Otherwise, put PoissonDraw, which requires `lambda_file`.
 
-| Config Item | Required?                | Type/Format                   | 
-|-------------|--------------------------|-------------------------------|
-| method      | **required**             | "FolderDraw" or "PoissonDraw" |
-| folder_path | required for FolderDraw  | path to folder                |
-| lambda_file | required for PoissonDraw | path to file                  |
+| Config Item | Required?                | Type/Format                   | Description |
+|-------------|--------------------------|-------------------------------|-------------|
+| method      | **required**             | "FolderDraw" or "PoissonDraw" | |
+| folder_path | required for FolderDraw  | path to folder                | |
+| lambda_file | required for PoissonDraw | path to file                  | |
 
 
 ## `interventions`
