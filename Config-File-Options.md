@@ -119,7 +119,7 @@ If you wish to include it, here are the options.
 |-------------------------------|--------------|-------------|-------------|
 | census_api_key                | **required** | string      | [get an API key](https://api.census.gov/data/key_signup.html)|
 | travel_dispersion             | **required** | number      | how dispersed daily travel data is; default = 3. |
-| maximum_destinations          | **required** | integer     | | 
+| maximum_destinations          | **required** | integer     | Number of airports to limit importation to | 
 | dest_type                     | **required** | categorical | location type |
 | dest_country                  | **required** | string (Country) | ISO3 code for country of importation. Currently only USA is supported |
 | aggregate_to                  | **required** | categorical | location type to aggregate to |
