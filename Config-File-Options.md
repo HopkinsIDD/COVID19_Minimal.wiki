@@ -118,32 +118,32 @@ If you wish to include it, here are the options.
 | Config Item                   | Required?    | Type/Format | Description | 
 |-------------------------------|--------------|-------------|-------------|
 | census_api_key                | **required** | string      | [get an API key](https://api.census.gov/data/key_signup.html)|
-| travel_dispersion             | **required** | number      | |
-| maximum_destinations          | **required** | integer     | |
+| travel_dispersion             | **required** | number      | how dispersed daily travel data is; default = 3. |
+| maximum_destinations          | **required** | integer     | | 
 | dest_type                     | **required** | categorical | location type |
-| dest_country                  | **required** | string (Country) | |
+| dest_country                  | **required** | string (Country) | ISO3 code for country of importation. Currently only USA is supported |
 | aggregate_to                  | **required** | categorical | location type to aggregate to |
-| cache_work                    | **required** | boolean | |
-| update_case_data              | **required** | boolean | |
-| draw_travel_from_distribution | **required** | boolean | |
-| print_progress                | **required** | boolean | |
+| cache_work                    | **required** | boolean | whether to save case data |
+| update_case_data              | **required** | boolean | deprecated; whether to update the case data or used saved |
+| draw_travel_from_distribution | **required** | boolean | whether to add additional stochasticity to travel data; default is FALSE |
+| print_progress                | **required** | boolean | whether to print progress of importation model simulations |
 | travelers_threshold           | **required** | integer | include airports with at least the `travelers_threshold` mean daily number of travelers | 
 | airport_cluster_distance      | **required** | numeric | cluster airports within `airport_cluster_distance` km |
-| param_list                    | **required** | See section below | |
+| param_list                    | **required** | See section below | see below |
 
 ### `importation::param_list`
 
 | Config Item            | Required?    | Type/Format | Description |
 |------------------------|--------------|-------------|-------------|
-| incub_mean_log         | **required** | | |
-| incub_sd_log           | **required** | | |
-| inf_period_nohosp_mean | **required** | | |
-| inf_period_nohosp_sd   | **required** | | |
-| inf_period_hosp_shape  | **required** | | |
-| inf_period_hosp_scale  | **required** | | | 
-| p_report_source        | **required** | | |
-| shift_incid_days       | **required** | | |
-| delta                  | **required** | | |
+| incub_mean_log         | **required** | numeric | incubation period, log mean |
+| incub_sd_log           | **required** | numeric | incubation period, log standard deviation |
+| inf_period_nohosp_mean | **required** | numeric | infectious period, non-hospitalized, mean |
+| inf_period_nohosp_sd   | **required** | numeric | infectious period, non-hospitalized, sd |
+| inf_period_hosp_shape  | **required** | numeric | NEED TO UPDATE TO LOG-NORMAL |
+| inf_period_hosp_scale  | **required** | numeric | NEED TO UPDATE TO LOG-NORMAL | 
+| p_report_source        | **required** | numeric | reporting probability, Hubei and elsewhere |
+| shift_incid_days       | **required** | numeric | mean delay from infection to reporting of cases; default = -10 |
+| delta                  | **required** | numeric | days per estimations period |
 
 ```
 importation:
@@ -164,8 +164,8 @@ importation:
     incub_sd_log: log(1.74)
     inf_period_nohosp_mean: 15
     inf_period_nohosp_sd: 5
-    inf_period_hosp_shape: 0.75
-    inf_period_hosp_scale: 5.367
+    inf_period_hosp_shape: 0.75 # NEED TO UPDATE
+    inf_period_hosp_scale: 5.367 # NEED TO UPDATE
     p_report_source: [0.05, 0.25]
     shift_incid_days: -10
     delta: 1
