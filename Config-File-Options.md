@@ -370,7 +370,7 @@ If you wish to include it, here are the options.
 | formatting::scenario_colors       | | list of strings; one for each scenario in `interventions::scenarios` | |
 | formatting::pdeath_labels         | | list of strings | |
 | formatting::display_dates         | | list of dates | |
-
+| formatting::display_dates2         |optional | list of dates | a 2nd string of display dates that can optionally be supplied to specific report functions |
 ```
 report:
   data_settings:
@@ -384,5 +384,6 @@ report:
       - Scenario 1
     scenario_colors: ["#D95F02", "#1B9E77"]
     pdeath_labels: ["0.25% IFR", "0.5% IFR", "1% IFR"]
-    display_dates: ["2020-04-01", "2020-05-01", "2020-06-01"]
+    display_dates: ["2020-04-15", "2020-05-01", "2020-05-15", "2020-06-01", "2020-06-15"]
+    display_dates2: ["2020-04-15", "2020-05-15", "2020-06-15"]
 ```
