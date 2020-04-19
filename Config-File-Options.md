@@ -67,6 +67,22 @@ report_location_name: Hawaii
 | shapefile_name    | optional     | path to file relative to base_path | |
 | shapefile         | optional     | path to file relative to base_path; identical to shapefile_name | |
 
+```
+spatial_setup:
+  base_path: data/HI
+  setup_name: HI
+  geodata: geodata.csv
+  mobility: mobility.txt
+  popnodes: population
+  nodenames: geoid
+  include_in_report: include_in_report
+  modeled_states:
+    - HI
+  census_year: 2010
+  shapefile: shp/counties_2010_HI.shp
+  shapefile_name: shp/counties_2010_HI.shp
+```
+
 ### `geodata`
 
 * `geodata` is a .csv with column headers, with at least two columns: `nodenames` and `popnodes`.
