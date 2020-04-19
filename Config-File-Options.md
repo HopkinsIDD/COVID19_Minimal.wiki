@@ -100,9 +100,17 @@ geoid,population,include_in_report
 
 ### `mobility` file
 
-The `mobility` file is typically a .txt with space-separated values in the shape of a matrix. This matrix is symmetric and of size K x K, with K being the number of rows in `geodata`.
+The `mobility` file is a .csv file (it has to contains .csv as extension) with long form comma separated values. Columns have to be named `ori, dest, amount` with amount being the amount of individual going from place `ori` to place `dest`. Unassigned relations are assumed to be zero. `ori` and `dest` should match exactly the `nodenames` column in `geodata.csv`
 
 #### Example mobility file format
+
+```
+ori, dest, amount
+10001, 20002, 3
+20002, 10001, 3
+```
+
+It is also possible, but NOT RECOMMENDED to specify the `mobility` file as a .txt with space-separated values in the shape of a matrix. This matrix is symmetric and of size K x K, with K being the number of rows in `geodata`:
 
 ```
 0 3
