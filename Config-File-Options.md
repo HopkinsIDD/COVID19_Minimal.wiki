@@ -109,7 +109,7 @@ The `mobility` file is typically a .txt with space-separated values in the shape
 3 0
 ```
 
-## `importation` (optional) section
+## `importation` section (optional) 
 
 This section is optional. It is used by the [covidImportation package](https://github.com/HopkinsIDD/covidImportation) to import global air importation data for seeding infections into the United States.
 
@@ -145,6 +145,32 @@ If you wish to include it, here are the options.
 | shift_incid_days       | **required** | | |
 | delta                  | **required** | | |
 
+```
+importation:
+  census_api_key: <STRING OF API KEY HERE>
+  travel_dispersion: 3
+  maximum_destinations: Inf
+  dest_type: state
+  dest_county: USA
+  aggregate_to: airport
+  cache_work: TRUE
+  update_case_data: TRUE
+  draw_travel_from_distribution: FALSE
+  print_progress: FALSE
+  travelers_threshold: 10000
+  airport_cluster_distance: 80
+  param_list:
+    incub_mean_log: log(5.89)
+    incub_sd_log: log(1.74)
+    inf_period_nohosp_mean: 15
+    inf_period_nohosp_sd: 5
+    inf_period_hosp_shape: 0.75
+    inf_period_hosp_scale: 5.367
+    p_report_source: [0.05, 0.25]
+    shift_incid_days: -10
+    delta: 1
+```
+
 ## `seeding` section
 
 There are two different seeding methods: FolderDraw and PoissonDraw.
@@ -158,7 +184,7 @@ Folder Draw is required if the importation section is present and requires `fold
 | lambda_file | required for PoissonDraw | path to file                  | |
 
 
-## `interventions`
+## `interventions` section
 
 This section lets you  specify custom intervention scenarios.
 
