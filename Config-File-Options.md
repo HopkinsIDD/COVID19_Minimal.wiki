@@ -102,7 +102,7 @@ geoid,population,include_in_report
 
 The `mobility` file is typically a .txt with space-separated values in the shape of a matrix. This matrix is symmetric and of size K x K, with K being the number of rows in `geodata`.
 
-#### Example
+#### Example mobility file format
 
 ```
 0 3
@@ -175,7 +175,7 @@ importation:
 
 There are two different seeding methods: FolderDraw and PoissonDistributed.
 
-Folder Draw is required if the importation section is present and requires `folder_path`. Otherwise, put PoissonDraw, which requires `lambda_file`.
+FolderDraw is required if the importation section is present and requires `folder_path`. Otherwise, put PoissonDistributed, which requires `lambda_file`.
 
 | Config Item | Required?                | Type/Format                   | Description |
 |-------------|--------------------------|-------------------------------|-------------|
@@ -199,7 +199,7 @@ seeding:
 
 | Config Item        | Required?    | Type/Format             | Description |
 |--------------------|--------------|-------------------------|-------------|
-| parameters:: alpha | optional     | fraction or probability | Percentage of day spent commuting; Default is 1.0 |
+| parameters::alpha | optional     | fraction or probability | Percentage of day spent commuting; Default is 1.0 |
 | parameters::sigma  | **required** | fraction or probability | Inverse of the incubation period in days |
 | parameters::gamma  | **required** | distribution            | Inverse of the infectious period in days |
 | parameters::R0s    | **required** | distribution            | Basic reproduction number |
@@ -237,7 +237,7 @@ This section lets you  specify custom intervention scenarios.
 
 Each string in `scenarios` should have a corresponding named setting in `settings`.
 
-Right now, there are only two types of templates: ReduceR0 and Stacked. <TODO: Describe ReduceR0> Stacked allows you to combine other settings together in one run.
+Right now, there are only two types of templates: ReduceR0 and Stacked. Stacked allows you to combine other settings together in one run.
 
 | Item              | Required?             | Type/Format                                     | 
 |-------------------|-----------------------|-------------------------------------------------|
@@ -245,7 +245,6 @@ Right now, there are only two types of templates: ReduceR0 and Stacked. <TODO: D
 | period_start_date | required for ReduceR0 | date between global `start_date` and `end_date` |
 | period_end_date   | required for ReduceR0 | date between global `start_date` and `end_date` |
 | value             | required for ReduceR0 | distribution                                    |
-| scenarios         | required for Stacked  | list of strings of setting names                |
 
 
 ```
@@ -286,6 +285,43 @@ interventions:
 
 ## `hospitalization` section
 
+### config options for age-standardized `hospitalization` calculations
+
+| Config Item               | Required?    | Type/Format     | Description |
+|---------------------------|--------------|-----------------|-------------|
+| paths::output_path        | **required** | path to folder  |             |
+| paths::run_age_adjust     | **required** | boolean         |             |
+| parameters::time_hosp     | **required** | Two numbers (log median, log sd) | time from symptom onset to hospitalization admission (in days) |
+| parameters::time_disch    | **required** | Two numbers (log median, log sd) | time from symptom onset to hospital discharge |
+| parameters::time_ICU      | **required** | Two numbers (log median, log sd) | time from hospital admission to ICU admission |
+| parameters::time_ICUdur   | **required** | Two numbers (log median, log sd) | time spent in ICU |
+| parameters::time_vent     | **required** | Two numbers (log median, log sd) | time from ICU admission to ventilator use |
+| parameters::time_ventdur  | **required** | Two numbers (log median, log sd) | time spent on ventilator |
+| parameters::p_death       | **required** | probability      | probability of death given infection |
+| parameters::p_death_names | **required** | probability      | |
+| parameters::p_hosp_inf         | **required** | probability | probability of hospitalization given infection |
+| parameters::time_onset_death   | **required** | Two numbers (log median, log sd) | time from symtpom onset to death
+
+```
+hospitalization:
+  paths:
+    output_path: hospitalization
+    run_age_adjust: TRUE
+  parameters:
+    time_hosp: [log(7), 0.3]
+    time_disch: [log(11.5), log(1.22)]
+    time_ICU: [log(3), 0.3]
+    time_ICUdur: [log(8), 0.2]
+    time_ventdur: [log(7), 0.2]
+    time_vent: [log(1), 0.4]
+    p_death: [.0025, .005, .01]
+    p_death_names: ["low","med","high"]
+    p_hosp_inf: [0.025, 0.05, 0.1]
+    time_onset_death: [2.84, 0.72]
+```
+
+### old config options for `hospitalization`
+
 | Config Item               | Required?    | Type/Format     | 
 |---------------------------|--------------|-----------------|
 | paths::output_path        | **required** | path to folder |
@@ -300,8 +336,6 @@ interventions:
 | parameters::p_death_rate  | **required** | probability      |
 | parameters::p_ICU         | **required** | probability      |
 | parameters::p_vent        | **required** | probability      |
-
-### Example
 
 ```
 hospitalization:
@@ -321,23 +355,21 @@ hospitalization:
     p_vent: 0.15
 ```
 
-## `report`
+## `report` section
 
-The `report` section is optional.
+The `report` section is optional and provides settings for making an RMD report.
 
 If you wish to include it, here are the options.
 
-| Config Item                       | Required?    | Type/Format     | 
-|-----------------------------------|--------------|-----------------|
-| data_settings::pop_year           | | path to folder  |
-| plot_settings::plot_intervention  | | boolean |
-| formatting::scenario_labels_short | | list of strings; one for each scenario in `interventions::scenarios` |
-| formatting::scenario_labels       | | list of strings; one for each scenario in `interventions:: scenarios ` |
-| formatting::scenario_colors       | | list of strings; one for each scenario in `interventions:: scenarios ` |
-| formatting::pdeath_labels         | | list of strings |
-| formatting::display_dates         | | list of dates |
-
-### Example
+| Config Item                       | Required?    | Type/Format     | Description |
+|-----------------------------------|--------------|-----------------|-------------|
+| data_settings::pop_year           | | integer  | |
+| plot_settings::plot_intervention  | | boolean | |
+| formatting::scenario_labels_short | | list of strings; one for each scenario in `interventions::scenarios` | |
+| formatting::scenario_labels       | | list of strings; one for each scenario in `interventions::scenarios` | |
+| formatting::scenario_colors       | | list of strings; one for each scenario in `interventions::scenarios` | |
+| formatting::pdeath_labels         | | list of strings | |
+| formatting::display_dates         | | list of dates | |
 
 ```
 report:
@@ -346,12 +378,11 @@ report:
   plot_settings:
     plot_intervention: TRUE
   formatting:
-    scenario_labels_short: ["UC", "MI", "MO"]
+    scenario_labels_short: ["UC", "S1"]
     scenario_labels:
       - Uncontrolled
-      - Mild social distancing
-      - Moderate Social Distancing
-    scenario_colors: ["#D95F02", "#1B9E77", "#7570B3"]
+      - Scenario 1
+    scenario_colors: ["#D95F02", "#1B9E77"]
     pdeath_labels: ["0.25% IFR", "0.5% IFR", "1% IFR"]
-    display_dates: ["2020-04-01", "2020-05-01", "2020-06-01", "2020-07-01", "2020-08-01", "2020-09-01"]
+    display_dates: ["2020-04-01", "2020-05-01", "2020-06-01"]
 ```
