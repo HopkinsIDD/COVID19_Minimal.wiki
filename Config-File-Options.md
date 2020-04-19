@@ -361,8 +361,8 @@ The `report` section is optional and provides settings for making an RMD report.
 
 If you wish to include it, here are the options.
 
-| Config Item                       | Required?    | Type/Format     | Description |
-|-----------------------------------|--------------|-----------------|-------------|
+| Config Item                       | Required?    | Type/Format     | Description       |
+|-----------------------------------|--------------|-----------------|-------------------|
 | data_settings::pop_year           | | integer  | |
 | plot_settings::plot_intervention  | | boolean | |
 | formatting::scenario_labels_short | | list of strings; one for each scenario in `interventions::scenarios` | |
