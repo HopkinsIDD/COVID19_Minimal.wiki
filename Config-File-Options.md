@@ -292,7 +292,7 @@ interventions:
 | paths::output_path        | **required** | path to folder  |             |
 | paths::run_age_adjust     | **required** | boolean         |             |
 | parameters::time_hosp     | **required** | Two numbers (log median, log sd) | time from symptom onset to hospitalization admission (in days) |
-| parameters::time_disch    | **required** | Two numbers (log median, log sd) | time from symptom onset to hospital discharge |
+| parameters::time_disch    | **required** | Two numbers (log median, log sd) | time from hospitalization to hospital discharge |
 | parameters::time_ICU      | **required** | Two numbers (log median, log sd) | time from hospital admission to ICU admission |
 | parameters::time_ICUdur   | **required** | Two numbers (log median, log sd) | time spent in ICU |
 | parameters::time_vent     | **required** | Two numbers (log median, log sd) | time from ICU admission to ventilator use |
@@ -300,7 +300,7 @@ interventions:
 | parameters::p_death       | **required** | probability      | probability of death given infection |
 | parameters::p_death_names | **required** | probability      | |
 | parameters::p_hosp_inf         | **required** | probability | probability of hospitalization given infection |
-| parameters::time_onset_death   | **required** | Two numbers (log median, log sd) | time from symtpom onset to death
+| parameters::time_onset_death   | **required** | Two numbers (log median, log sd) | time from symptom onset to death
 
 ```
 hospitalization:
@@ -322,20 +322,20 @@ hospitalization:
 
 ### old config options for `hospitalization`
 
-| Config Item               | Required?    | Type/Format     | 
-|---------------------------|--------------|-----------------|
-| paths::output_path        | **required** | path to folder |
-| parameters::time_hosp     | **required** | Two numbers (log mean, log sd) |
-| parameters::time_disch    | **required** | Two numbers (log mean, log sd) |
-| parameters::time_death    | **required** | Two numbers (log mean, log sd) |
-| parameters::time_ICU      | **required** | Two numbers (log mean, log sd) |
-| parameters::time_ICUdur   | **required** | Two numbers (log mean, log sd) |
-| parameters::time_vent     | **required** | Two numbers (log mean, log sd) |
-| parameters::p_death       | **required** | probability      |
-| parameters::p_death_names | **required** | probability      |
-| parameters::p_death_rate  | **required** | probability      |
-| parameters::p_ICU         | **required** | probability      |
-| parameters::p_vent        | **required** | probability      |
+| Config Item               | Required?    | Type/Format     | Description     |
+|---------------------------|--------------|-----------------|-----------------|
+| paths::output_path        | **required** | path to folder  |                 |
+| parameters::time_hosp     | **required** | Two numbers (log mean, log sd) | time from symptom onset to hospitalization admission (in days) |
+| parameters::time_disch    | **required** | Two numbers (log mean, log sd) | time from hospitalization to hospital discharge |
+| parameters::time_death    | **required** | Two numbers (log mean, log sd) | time from hospitalization to death |
+| parameters::time_ICU      | **required** | Two numbers (log mean, log sd) | time from hospital admission to ICU admission |
+| parameters::time_ICUdur   | **required** | Two numbers (log mean, log sd) | time spent in ICU |
+| parameters::time_vent     | **required** | Two numbers (log mean, log sd) | time from ICU admission to ventilator use |
+| parameters::p_death       | **required** | probability      | probability of death given infection |
+| parameters::p_death_names | **required** | probability      |                 |
+| parameters::p_death_rate  | **required** | probability      | probability of death given hospitalization (single value only) |
+| parameters::p_ICU         | **required** | probability      | probability of ICU admission given hospitalization |
+| parameters::p_vent        | **required** | probability      | probability of ventilation given ICU admission |
 
 ```
 hospitalization:
