@@ -59,7 +59,7 @@ report_location_name: Hawaii
 | setup_name        | **required** | string | spatial folder name |
 | geodata           | **required** | path to file relative to `base_path` | |
 | mobility          | **required** | path to file relative to base_path | |
-| popnodes         | **required** | string | name of population column in geodata |
+| popnodes          | **required** | string | name of population column in geodata |
 | nodenames         | **required** | string | name of location nodes column in geodata |
 | census_year       | optional     | integer (year) | | 
 | modeled_states    | optional     | list of location codes | vector of locations that will be modeled |
@@ -195,97 +195,15 @@ seeding:
   lambda_file: data/HI/seeding.csv
 ```
 
-##`seir` section
-
-This section identifies parameters for the SEIR model.
-
-| Config Item | Required?    | Type/Format    | Description |
-|-------------|--------------|----------------|-------------|
-| sigma       | **required** | numeric        | inverse of the fixed incubation period in days |
-| gamma       | **required** | See section below | |
-| R0s         | **required** | See section below | |       
-
-```
-seir:
-  parameters:
-    sigma: 1 / 5.2
-    gamma:
-      distribution: uniform
-      low: 1 / 6
-      high: 1 / 2.6
-    R0s:
-      distribution: uniform
-      low: 2
-      high: 3
-```
-
-## `interventions` section
-
-This section lets you  specify custom intervention scenarios.
-
-`scenarios` specifies which settings to run. This does not need to include all items defined in `settings`.
-
-| Config Item | Required?    | Type/Format                      | 
-|-------------|--------------|----------------------------------|
-| scenarios   | **required** | list of strings of setting names |
-| settings    | **required** | See section below                |
-
-
-### `interventions::settings::[setting_name]`
-
-Each string in `scenarios` should have a corresponding named setting in `settings`.
-
-Right now, there are only two types of templates: ReduceR0 and Stacked. <TODO: Describe ReduceR0> Stacked allows you to combine other settings together in one run.
-
-| Item              | Required?             | Type/Format                                     | 
-|-------------------|-----------------------|-------------------------------------------------|
-| template          | **required**          | "ReduceR0" or "Stacked"                         |
-| period_start_date | required for ReduceR0 | date between global `start_date` and `end_date` |
-| period_end_date   | required for ReduceR0 | date between global `start_date` and `end_date` |
-| value             | required for ReduceR0 | distribution                                    |
-| scenarios         | required for Stacked  | list of strings of setting names                |
-
-### Example
-
-```
-interventions:
-  scenarios:
-    - None
-    - Scenario1
-  settings:
-    None:
-      template: ReduceR0
-      period_start_date: 2020-04-01
-      period_end_date: 2020-05-15
-      value:
-        distribution: fixed
-        value: 0
-    April_WuhanLike:
-      template: ReduceR0
-      period_start_date: 2020-04-01
-      period_end_date: 2020-05-15
-      value:
-        distribution: uniform
-        low: .81
-        high: .89
-    Scenario1:
-      template: Stacked
-      scenarios:
-        - Wuhan
-        - None
-```
-
-## `seir`
+## `seir` section
 
 | Config Item        | Required?    | Type/Format             | Description |
 |--------------------|--------------|-------------------------|-------------|
 | parameters:: alpha | optional     | fraction or probability | Percentage of day spent commuting; Default is 1.0 |
-| parameters::sigma  | **required** | fraction or probability | |
-| parameters::gamma  | **required** | distribution            | |
-| parameters::R0s    | **required** | distribution            | |
+| parameters::sigma  | **required** | fraction or probability | Inverse of the incubation period in days |
+| parameters::gamma  | **required** | distribution            | Inverse of the infectious period in days |
+| parameters::R0s    | **required** | distribution            | Basic reproduction number |
 
-
-### Example
 
 ```
 seir:
@@ -302,7 +220,71 @@ seir:
       high: 4
 ```
 
-## `hospitalization`
+## `interventions` section
+
+This section lets you  specify custom intervention scenarios.
+
+`scenarios` specifies which settings to run. This does not need to include all items defined in `settings`.
+
+| Config Item  | Required?    | Type/Format                      | Description |
+|--------------|--------------|----------------------------------|-------------|
+| scripts_path | **required** | path name                        | |
+| scenarios    | **required** | list of strings for scenario names | |
+| settings     | **required** | See section below                | |
+
+
+### `interventions::settings::[setting_name]`
+
+Each string in `scenarios` should have a corresponding named setting in `settings`.
+
+Right now, there are only two types of templates: ReduceR0 and Stacked. <TODO: Describe ReduceR0> Stacked allows you to combine other settings together in one run.
+
+| Item              | Required?             | Type/Format                                     | 
+|-------------------|-----------------------|-------------------------------------------------|
+| template          | **required**          | "ReduceR0" or "Stacked"                         |
+| period_start_date | required for ReduceR0 | date between global `start_date` and `end_date` |
+| period_end_date   | required for ReduceR0 | date between global `start_date` and `end_date` |
+| value             | required for ReduceR0 | distribution                                    |
+| scenarios         | required for Stacked  | list of strings of setting names                |
+
+
+```
+interventions:
+  scenarios:
+    - None
+    - Scenario1
+  settings:
+    None:
+      template: ReduceR0
+      period_start_date: 2020-04-01
+      period_end_date: 2020-05-15
+      value:
+        distribution: fixed
+        value: 0
+    Wuhan:
+      template: ReduceR0
+      period_start_date: 2020-04-01
+      period_end_date: 2020-05-15
+      value:
+        distribution: uniform
+        low: .81
+        high: .89
+    UK:
+      template: ReduceR0
+      period_start_date: 2020-05-16
+      period_end_date: 2020-05-31
+      value:
+        distribution: uniform
+        low: .71
+        high: .83
+    Scenario1:
+      template: Stacked
+      scenarios:
+        - Wuhan
+        - UK
+```
+
+## `hospitalization` section
 
 | Config Item               | Required?    | Type/Format     | 
 |---------------------------|--------------|-----------------|
