@@ -253,6 +253,7 @@ Right now, there are only two types of templates: ReduceR0 and Stacked. Stacked 
 | period_start_date | required for ReduceR0 | date between global `start_date` and `end_date` |
 | period_end_date   | required for ReduceR0 | date between global `start_date` and `end_date` |
 | value             | required for ReduceR0 | distribution                                    |
+| affected_geoids   | optional for ReduceR0 | list of geoids, which must be in geodata        |
 
 
 ```
