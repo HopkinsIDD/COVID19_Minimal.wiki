@@ -147,8 +147,8 @@ If you wish to include it, here are the options.
 | incub_sd_log           | **required** | numeric | incubation period, log standard deviation |
 | inf_period_nohosp_mean | **required** | numeric | infectious period, non-hospitalized, mean |
 | inf_period_nohosp_sd   | **required** | numeric | infectious period, non-hospitalized, sd |
-| inf_period_hosp_shape  | **required** | numeric | NEED TO UPDATE TO LOG-NORMAL |
-| inf_period_hosp_scale  | **required** | numeric | NEED TO UPDATE TO LOG-NORMAL | 
+| inf_period_hosp_mean_log  | **required** | numeric | infectious period, hospitalized, log-normal mean |
+| inf_period_hosp_sd_log  | **required** | numeric | infectious period, hospitalized, log-normal sd| 
 | p_report_source        | **required** | numeric | reporting probability, Hubei and elsewhere |
 | shift_incid_days       | **required** | numeric | mean delay from infection to reporting of cases; default = -10 |
 | delta                  | **required** | numeric | days per estimations period |
@@ -172,8 +172,8 @@ importation:
     incub_sd_log: log(1.74)
     inf_period_nohosp_mean: 15
     inf_period_nohosp_sd: 5
-    inf_period_hosp_shape: 0.75 # NEED TO UPDATE
-    inf_period_hosp_scale: 5.367 # NEED TO UPDATE
+    inf_period_hosp_mean_log: 1.23
+    inf_period_hosp_sd_log: 0.79
     p_report_source: [0.05, 0.25]
     shift_incid_days: -10
     delta: 1
