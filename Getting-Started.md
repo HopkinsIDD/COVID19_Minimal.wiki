@@ -51,14 +51,12 @@ On Windows:
 
 If there's a prompt `Enter one or more numbers, or an empty line to skip updates:`, just hit `<Enter>`.
 
-# Generate geodata.csv and mobility.txt
+# Generate geodata.csv and mobility.csv
 
-1. `cd COVIDScenarioPipeline/data`
-2. Edit build-model-input.py
-* Change **filterUSPS** to match the state postal code of the states you are interested in. For this example, "HI".
-* Change **foldername** to match your spatial scenario. For this example, "../../data/".
-3. `python3 build-model-input.py`
-4. Check the contents of ../../data/geodata.csv. If the geoids end in ".0", remove the ".0".
+For US locations:
+1. From the spatial scenario directory, create long-form geodata and mobility files with:
+  `Rscript <path-to-COVIDScenarioPipeline>/COVIDScenarioPipeline/R/scripts/build_US_setup.R -c config.yml -p <path-to-COVIDScenarioPipeline> -w`
+2. Check the contents of data/geodata.csv and data/mobility.csv. 
 
 # Get shapefile data
 
