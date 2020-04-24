@@ -47,7 +47,6 @@ start_date: 2020-01-31
 end_date: 2020-12-31 
 nsimulations: 1000
 dt: 0.25
-dynfilter_path: data/Hawaii/filter.txt
 report_location_name: Hawaii
 ```
 
