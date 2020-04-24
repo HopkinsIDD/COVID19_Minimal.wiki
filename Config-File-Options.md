@@ -206,7 +206,7 @@ seeding:
 
 | Config Item        | Required?    | Type/Format             | Description |
 |--------------------|--------------|-------------------------|-------------|
-| parameters::alpha | optional     | fraction or probability | Percentage of day spent commuting; Default is 1.0 |
+| parameters::alpha  | optional     | fraction                | Transmission dampening parameter; Default is 1.0 and reasonable values for respiratory viruses range from 0.88-0.99|
 | parameters::sigma  | **required** | fraction or probability | Inverse of the incubation period in days |
 | parameters::gamma  | **required** | distribution            | Inverse of the infectious period in days |
 | parameters::R0s    | **required** | distribution            | Basic reproduction number |
