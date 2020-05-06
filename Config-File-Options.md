@@ -325,7 +325,7 @@ hospitalization:
     p_death: [.0025, .005, .01]
     p_death_names: ["low","med","high"]
     p_hosp_inf: [0.025, 0.05, 0.1]
-    time_onset_death: [2.84, 0.72]
+    time_onset_death: [2.84, 0.52]
 ```
 
 ### old config options for `hospitalization`
