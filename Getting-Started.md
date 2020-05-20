@@ -150,6 +150,14 @@ cd ../..
 
 5. Build and run.
 
+If you see the following error during the `make` command, this is a known bug in the report generation step, which `Rscript compile_Rmd.R` bypasses.
+```
+Execution halted
+Makefile:11: recipe for target 'notebooks/blue_hawaii_20200520/blue_hawaii_20200520_report.html' failed
+make: *** [notebooks/blue_hawaii_20200520/blue_hawaii_20200520_report.html] Error 1
+```
+
+Commands:
 ```
 make clean # Removes all the generated files so they can be re-generated
 make
