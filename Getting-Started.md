@@ -54,9 +54,17 @@ If there's a prompt `Enter one or more numbers, or an empty line to skip updates
 # Generate geodata.csv and mobility.csv
 
 For US locations:
-1. From the spatial scenario directory, create long-form geodata and mobility files with:
-  `Rscript COVIDScenarioPipeline/R/scripts/build_US_setup.R -c config.yml -p COVIDScenarioPipeline -w`
-2. Check the contents of data/geodata.csv and data/mobility.csv.
+1. Pull large data in repo. This may involve installing the git LFS tool.
+```
+cd COVIDScenarioPipeline
+git lfs pull
+cd ..
+```
+2. From the spatial scenario directory, create long-form geodata and mobility files with:
+
+`Rscript COVIDScenarioPipeline/R/scripts/build_US_setup.R -c config.yml -p COVIDScenarioPipeline -w TRUE`
+
+3. Check the contents of data/geodata.csv and data/mobility.csv.
 
 # Get shapefile data
 
@@ -121,11 +129,16 @@ It should have three columns to provide to a poisson distribution to determine t
 
 `Rscript COVIDScenarioPipeline/R/scripts/make_makefile.R -c config.yml`
 
-2. Make a report directory and sub-directory because that is the .Rmd expects to be two directories below right now.
+2. There is a bug in the Makefile that causes the report generation done by the make command in step 5 to fail. To get around this, steps 2-4.
 
-`mkdir notebooks`
-`cd notebooks`
-`mkdir HI_today`
+Make a report directory and sub-directory because that is the .Rmd expects to be two directories below right now.
+
+```
+mkdir notebooks
+cd notebooks
+mkdir HI_today
+cd ../..
+```
 
 3. In R, make the initial R markdown (.Rmd) by running the following command.
 
@@ -137,11 +150,15 @@ It should have three columns to provide to a poisson distribution to determine t
 
 5. Build and run.
 
-`make`
+```
+rm -r .files # The "brute-force make clean"
+make
+Rscript compile_Rmd.R # Getting around report generation bug
+```
 
 Tada! The data that you are looking for is in csv's in the folders `model_output` and `hospitalization`.
 
-The report you are looking for is in notebooks/HI_today/HI_report.html. View with a web browser.
+The report you are looking for is in `notebooks/HI_today/HI_report.html`. View with a web browser.
 
 # Exit the Docker container
 
