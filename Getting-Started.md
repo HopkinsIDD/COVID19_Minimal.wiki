@@ -55,8 +55,8 @@ If there's a prompt `Enter one or more numbers, or an empty line to skip updates
 
 For US locations:
 1. From the spatial scenario directory, create long-form geodata and mobility files with:
-  `Rscript <path-to-COVIDScenarioPipeline>/COVIDScenarioPipeline/R/scripts/build_US_setup.R -c config.yml -p <path-to-COVIDScenarioPipeline>/COVIDScenarioPipeline -w`
-2. Check the contents of data/geodata.csv and data/mobility.csv. 
+  `Rscript COVIDScenarioPipeline/R/scripts/build_US_setup.R -c config.yml -p COVIDScenarioPipeline -w`
+2. Check the contents of data/geodata.csv and data/mobility.csv.
 
 # Get shapefile data
 
