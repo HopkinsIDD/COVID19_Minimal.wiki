@@ -151,7 +151,7 @@ cd ../..
 5. Build and run.
 
 ```
-rm -r .files # The "brute-force make clean"
+make clean # Removes all the generated files so they can be re-generated
 make
 Rscript compile_Rmd.R # Getting around report generation bug
 ```
