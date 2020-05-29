@@ -179,6 +179,7 @@ provide the necessary data.
 - Run `R/setup_initial_nonUS_data.R` to generate standardized data needed by the model.
 
     ```
+    mkdir R
     Rscript R/setup_initial_nonUS_data.R
     ```
 
