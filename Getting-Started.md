@@ -140,7 +140,7 @@ mkdir HI_today
 cd ../..
 ```
 
-3. In R, make the initial R markdown (.Rmd) by running the following command.
+3. Make the initial R markdown (.Rmd) by running the following command.
 
 `Rscript -e 'rmarkdown::draft("notebooks/HI_today/HI_report.Rmd",template="state_report",package="report.generation",edit=FALSE)'`
 
