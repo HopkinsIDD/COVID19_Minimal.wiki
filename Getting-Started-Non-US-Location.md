@@ -165,6 +165,7 @@ provide the necessary data.
 - Copy setup file from COVIDScenarioPipeline
 
     ```
+    mkdir R
     cp ./COVIDScenarioPipeline/R/scripts/setup_initial_nonUS_data.R ./R/
     ```
 
@@ -179,7 +180,6 @@ provide the necessary data.
 - Run `R/setup_initial_nonUS_data.R` to generate standardized data needed by the model.
 
     ```
-    mkdir R
     Rscript R/setup_initial_nonUS_data.R
     ```
 
