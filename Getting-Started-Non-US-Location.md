@@ -177,6 +177,7 @@ provide the necessary data.
 
 #### 3. Initial data setup - two options:
 <br>
+
 *OPTION A: Run setup script with arguments from command line*      
 
 ```
