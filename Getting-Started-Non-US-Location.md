@@ -145,7 +145,22 @@ provide the necessary data.
 <br>
 
 
-#### 1. Setup preliminary data    
+#### 1. Install additional R packages 
+
+Open R and run these:
+```
+devtools::install_github("HopkinsIDD/globaltoolboxlite")
+```
+
+```
+devtools::install_github("HopkinsIDD/covidSeverity")
+```
+
+*If there's a prompt `Enter one or more numbers, or an empty line to skip updates:`, just hit `<Enter>`.
+
+
+
+#### 2. Setup preliminary data    
 
     
 - *Shapefile*    
@@ -160,7 +175,7 @@ provide the necessary data.
 <br>
 
 
-#### 2. Copy initial data setup script to spatial repo and modify
+#### 3. Copy initial data setup script to spatial repo and modify
 
 - Copy setup file from COVIDScenarioPipeline
 
@@ -173,7 +188,7 @@ provide the necessary data.
 
 <br>
 
-#### 3. Run initial data setup
+#### 4. Run initial data setup
 
 - Install `covidSeverity` R package from github by running `devtools::install_github(repo='HopkinsIDD/covidSeverity')` in R.
     
