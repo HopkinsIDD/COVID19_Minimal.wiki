@@ -326,6 +326,9 @@ This should look like this, since you should be in the home directory of your re
 `Rscript ./COVIDScenarioPipeline/R/scripts/create_seeding.R -c config.yml -d data/case_data/case_data.csv`    
     
 
+- Check the contents of `data/seeding.csv`
+
+
 <br>
 
 --------------------------------------------------------------------------------------
