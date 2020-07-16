@@ -91,8 +91,6 @@ Some parts of the pipeline are only for US states. If modeling one or more US st
 
 For both cases, delete the line `this_file_is_unedited`, or set it's value to FALSE. This is just to make sure people edit the config.yml.
 
-## Case 1 - Modeling a US state
-
 There are several tags in the config like `<Your State Postal Code>`.  Fill these tags in with state-specific information.  
 
 | Config Item | Explanation of Value | Example | 
@@ -103,25 +101,6 @@ There are several tags in the config like `<Your State Postal Code>`.  Fill thes
 | spatial_setup::shapefile | A path to a shapefile relative to spatial_setup::base_path with a GEOID column. | The shapefile generated in the section above: shp/counties_2010_HI.shp |
 | spatial_setup::shapefile_name | same as spatial_setup::shapefile | shp/counties_2010_HI.shp |
 | importation::census_api_key | An api_key to use [tidycensus](https://walkerke.github.io/tidycensus/reference/census_api_key.html).| Please protect this key |
-
-## Case 2 - Not modeling a US state
-
-Remove or comment out the following sections:
-
-* `importation` - specific to states
-* `seeding::method FolderDraw` - relies on the importation process and will not be run.
-
-Uncomment out `seeding::method` PoissonDistributed and specify a lambda_file.
-
-### lambda_file
-
-The COVID19_Minimal repository has an example seeding::lambda_file `data/minimal/seeding.csv`.
-
-It should have three columns to provide to a poisson distribution to determine the actual number of imported cases.:
-1. `place` - the geoid of the seeded case
-2. `date` - the date that the case occurs
-3. `amount` - the percentage of the population that are infected
-
 
 # Build and run
 
