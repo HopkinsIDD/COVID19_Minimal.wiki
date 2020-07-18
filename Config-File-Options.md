@@ -187,6 +187,8 @@ FolderDraw is required if the importation section is present and requires `folde
 | method      | **required**             | "FolderDraw" or "PoissonDistributed" | |
 | folder_path | required for FolderDraw  | path to folder                | |
 | lambda_file | required for PoissonDistributed | path to file           | |
+| delay_incidC| optional for PoissonDistributed | numeric, default is 5 | Assumption for number of days delay between infection and case confirmation for seeding with the PoissonDistributed method |
+| ratio_incidC | optional for PoissonDistributed | numeric, default is 10 | Assumption for ratio of infections to confirmed cases for seeding with the PoissonDistributed method |
 
 ```
 seeding:
@@ -198,6 +200,8 @@ or
 seeding:
   method: PoissonDistributed
   lambda_file: data/HI/seeding.csv
+  delay_incidC: 5
+  ratio_incidC: 10
 ```
 
 ## `seir` section
