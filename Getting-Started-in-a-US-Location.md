@@ -78,7 +78,7 @@ export CENSUS_API_KEY=<copy your key here>
 
 `Rscript COVIDScenarioPipeline/R/scripts/create_seeding.R -c config.yml`
 
-2. Check the contents of data/seeding.csv.
+2. Check the contents of data/minimal/seeding.csv.
 
 # Get shapefile data
 
