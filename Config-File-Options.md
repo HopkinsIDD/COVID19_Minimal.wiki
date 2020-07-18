@@ -246,15 +246,20 @@ This section lets you  specify custom intervention scenarios.
 
 Each string in `scenarios` should have a corresponding named setting in `settings`.
 
-Right now, there are only two types of templates: ReduceR0 and Stacked. Stacked allows you to combine other settings together in one run.
+Right now, there are three types of templates: Reduce, ReduceR0 and Stacked. The ReduceR0 template is a special and redundant case of the Reduce template for the the `r0` parameter. Stacked allows you to combine other settings together in one run.
 
-| Item              | Required?             | Type/Format                                     | 
-|-------------------|-----------------------|-------------------------------------------------|
-| template          | **required**          | "ReduceR0" or "Stacked"                         |
-| period_start_date | optional for ReduceR0 | date between global `start_date` and `end_date`; default is global `start_date` |
-| period_end_date   | optional for ReduceR0 | date between global `start_date` and `end_date`; default is global `end_date`  |
-| value             | required for ReduceR0 | distribution                                    |
-| affected_geoids   | optional for ReduceR0 | list of geoids, which must be in geodata        |
+| Item              | Required?             | Type/Format                                     | Description |
+|-------------------|-----------------------|-------------------------------------------------| ------------|
+| template          | **required**          | "Reduce", "ReduceR0" or "Stacked"              | |
+| parameter         | required for Reduce | "alpha", "r0", "gamma", "sigma" | Specify the parameter associated with the intervention reduction (alpha = mixing coefficient, r0 = basic reproductive number, gamma = inverse of the infectious period, sigma = inverse of the incubation period |
+| period_start_date | optional for Reduce, ReduceR0 | | date between global `start_date` and `end_date`; default is global `start_date` |
+| period_end_date   | optional for Reduce, ReduceR0 | | date between global `start_date` and `end_date`; default is global `end_date`  |
+| value             | required for Reduce, ReduceR0 | distribution | |
+| affected_geoids   | optional for Reduce, ReduceR0 | | list of geoids, which must be in geodata        |
+| fatigue_rate::distribution | optional for Reduce, ReduceR0 | distribution | Indicates the rate of intervention fatigue  | 
+| fatigue_frequency_days | optional for Reduce, ReduceR0 | numeric | Number of days it takes for the NPI to reach the new value |
+| fatigue_min | optional for Reduce, ReduceR0 | numeric | Minimum intervention effectivness for fatiguing interventions, clip values below this minimum |
+| fatigue_type | optional for Reudce, Reduce R0 | "geometric" | If specified, produce a geometric fatiguing rate instead of a linear fatiguing rate |
 
 
 ```
@@ -262,6 +267,7 @@ interventions:
   scenarios:
     - None
     - Scenario1
+    - Scenario2
   settings:
     None:
       template: ReduceR0
@@ -271,7 +277,8 @@ interventions:
         distribution: fixed
         value: 0
     Wuhan:
-      template: ReduceR0
+      template: Reduce
+      parameter: r0
       period_start_date: 2020-04-01
       period_end_date: 2020-05-15
       value:
@@ -286,6 +293,22 @@ interventions:
         distribution: uniform
         low: .71
         high: .83
+    Scenario2:
+      template: Reduce      
+      parameter: r0                       # Parameter to reduce
+      period_start_date: 2020-02-01
+      period_end_date: 2020-05-15
+      value:
+        distribution: uniform            # Value of reduction as it was specified before.
+        low: .6
+        high: .7
+      fatigue_rate:
+        distribution: uniform            # Value of fatigue
+        low: .1
+        high: .2
+      fatigue_frequency_days: 4*7         # Number of days for the NPI to reach a new_value
+      fatigue_min: .2                  # 0 if unspecified, clip when the NPI reaches this value.
+      #fatigue_type: geometric     # if there, produce geometric fatigue (so reduction of reduction)
     Scenario1:
       template: Stacked
       scenarios:
@@ -373,7 +396,6 @@ If you wish to include it, here are the options.
 
 | Config Item                       | Required?    | Type/Format     | Description               |
 |-----------------------------------|--------------|-----------------|---------------------------|
-| state_usps | optional | character | Two-letter USPS postal code (e.g., "CA"). If not specified, models will still run with the Makefile but automatic state report generation will not work |
 | data_settings::pop_year           | | integer  | |
 | plot_settings::plot_intervention  | | boolean | |
 | formatting::scenario_labels_short | | list of strings; one for each scenario in `interventions::scenarios` | |
