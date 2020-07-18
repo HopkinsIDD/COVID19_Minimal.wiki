@@ -373,6 +373,7 @@ If you wish to include it, here are the options.
 
 | Config Item                       | Required?    | Type/Format     | Description               |
 |-----------------------------------|--------------|-----------------|---------------------------|
+| state_usps | optional | character | Two-letter USPS postal code (e.g., "CA"). If not specified, models will still run with the Makefile but automatic state report generation will not work |
 | data_settings::pop_year           | | integer  | |
 | plot_settings::plot_intervention  | | boolean | |
 | formatting::scenario_labels_short | | list of strings; one for each scenario in `interventions::scenarios` | |
@@ -381,6 +382,7 @@ If you wish to include it, here are the options.
 | formatting::pdeath_labels         | | list of strings | |
 | formatting::display_dates         | | list of dates | |
 | formatting::display_dates2         |optional | list of dates | a 2nd string of display dates that can optionally be supplied to specific report functions |
+
 ```
 report:
   data_settings:
