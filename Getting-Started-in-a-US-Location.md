@@ -29,7 +29,7 @@ If you want to install all the packages on your local computer, in COVIDScenario
 
 4. Pull the docker image from hub.docker.com. You'll only have to do this the first time.
 
-`docker pull hopkinsidd/covidscenariopipeline:latest`
+`docker pull hopkinsidd/covidscenariopipeline:dev`
 
 5. Run the docker container with your current directory mounted as /home/app/covidsp
 
@@ -45,26 +45,40 @@ On Windows:
 
 `cd covidsp`
 
-7. For now, the Docker container needs some local R packages installed. Run this:
+7. The Docker container needs some local R packages installed. Run this:
 
 `Rscript COVIDScenarioPipeline/local_install.R`
 
 If there's a prompt `Enter one or more numbers, or an empty line to skip updates:`, just hit `<Enter>`.
 
-# Generate geodata.csv and mobility.csv
+8. The Docker container requires local Python packages to be installed. Run:
+
+`python COVIDScenarioPipeline/setup.py install`
+
+# Generate geodata.csv and mobility.csv setup files
 
 For US locations:
-1. Pull large data in repo. This may involve installing the git LFS tool.
+1. Pull large data in repo. This may involve installing the git LFS tool and adding your Census API key.
 ```
 cd COVIDScenarioPipeline
+git lfs install
 git lfs pull
 cd ..
+export CENSUS_API_KEY=<copy your key here>
 ```
 2. From the spatial scenario directory, create long-form geodata and mobility files with:
 
 `Rscript COVIDScenarioPipeline/R/scripts/build_US_setup.R -c config.yml -p COVIDScenarioPipeline -w TRUE`
 
 3. Check the contents of data/geodata.csv and data/mobility.csv.
+
+# Create seeding file
+
+1. Once the geodata.csv file exists, create a seeding file by running:
+
+`Rscript COVIDScenarioPipeline/R/scripts/create_seeding.R -c config.yml`
+
+2. Check the contents of data/seeding.csv.
 
 # Get shapefile data
 
