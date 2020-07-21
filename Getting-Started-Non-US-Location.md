@@ -61,7 +61,7 @@ If you want to install all the packages on your local computer, in COVIDScenario
     
         docker run -it --rm -v %CD%:/home/app/covidsp hopkinsidd/covidscenariopipeline:latest-dev
 
-        ** *You may need to change "%CD%" to your explicit directory* **
+        **You may need to change "%CD%" to your explicit directory**
 
 6. You are now in the docker container in /home/app. The directory you ran step #3 from is mapped to `/home/app/covidsp` in the container.
 
