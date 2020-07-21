@@ -49,17 +49,19 @@ If you want to install all the packages on your local computer, in COVIDScenario
 
 4. Pull the docker image from hub.docker.com. You'll only have to do this the first time.
 
-        docker pull hopkinsidd/covidscenariopipeline:latest
+        docker pull hopkinsidd/covidscenariopipeline:latest-dev
 
 5. Run the docker container with your current directory mounted as /home/app/covidsp
 
     On Linux or Mac:
     
-        docker run -it --rm -v "$(pwd)":/home/app/covidsp hopkinsidd/covidscenariopipeline
+        docker run -it --rm -v "$(pwd)":/home/app/covidsp hopkinsidd/covidscenariopipeline:latest-dev
     
     On Windows:
     
-        docker run -it --rm -v %CD%:/home/app/covidsp hopkinsidd/covidscenariopipeline
+        docker run -it --rm -v %CD%:/home/app/covidsp hopkinsidd/covidscenariopipeline:latest-dev
+
+        ** *You may need to change "%CD%" to your explicit directory* **
 
 6. You are now in the docker container in /home/app. The directory you ran step #3 from is mapped to `/home/app/covidsp` in the container.
 
