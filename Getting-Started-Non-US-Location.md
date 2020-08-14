@@ -37,35 +37,39 @@ The COVIDScenarioPipeline repo will be put inside the COVID19_<spatial> repo. Th
 
 # Run Docker Image
 
-While working with this pipeline, we recommend editing files from your local machine and running scripts from the provided Docker container. The advantage of this container is that it already has all the packages installed, which takes some time.
+While working with this pipeline, we recommend that you edit files from your local machine and run scripts from the provided Docker container. The advantage of this container is that it already has all the packages installed, which takes some time. 
 
-If you want to install all the packages on your local computer, in COVIDScenarioPipline, see the R requirements in packages.R and local_install.R, OS requirements in Dockerfile, and Python requirements in requirements.txt.
+If you prefer to run the model without the use of Docker, you can see all of the requirements in the COVIDScenarioPipeline repo. See the R requirements in `packages.R` and `local_install.R`, OS requirements in `Dockerfile`, and Python requirements in `requirements.txt`. 
+
+For most users, we strongly recommend the use of the Docker container and the instructions for its installation are described below.
 
 1. Go to the Docker Hub website (https://hub.docker.com) and create an account.
 
-2. Start the Docker service on your computer. One way is to download, install, and run Docker Desktop. The Google can help you with this, potentially more than our support team can, but feel free to ask questions.
+2. Start the Docker service on your computer. One way is to download, install, and run Docker Desktop. Google searches can help you with this, potentially more than our support team can, but feel free to ask questions.
 
-3. Open a terminal. For the docker commands in this section, if you run into permissions problems, you will need to put sudo in front.
+3. Open a terminal. For the docker commands in this section, if you run into permissions problems, you will need to put `sudo` in front.
 
 4. Pull the docker image from hub.docker.com. You'll only have to do this the first time.
 
-        docker pull hopkinsidd/covidscenariopipeline:latest-dev
+        `docker pull hopkinsidd/covidscenariopipeline:latest`
 
 5. Run the docker container with your current directory mounted as /home/app/covidsp
 
     On Linux or Mac:
     
-        docker run -it --rm -v "$(pwd)":/home/app/covidsp hopkinsidd/covidscenariopipeline:latest-dev
+        `docker run -it --rm -v ~/mysrcdir:/home/app/covidsp hopkinsidd/covidscenariopipeline:latest`
+        
+        Replace `mysrcdir` with the path where the code is mounted on your machine (e.g., `~/myuser/COVID19_Westeros`)
     
     On Windows:
     
-        docker run -it --rm -v %CD%:/home/app/covidsp hopkinsidd/covidscenariopipeline:latest-dev
+        `docker run -it --rm -v %CD%:/home/app/covidsp hopkinsidd/covidscenariopipeline:latest-dev`
 
-        **You may need to change "%CD%" to your explicit directory**
+    **You may need to change "%CD%" to your explicit directory**
 
 6. You are now in the docker container in /home/app. The directory you ran step #3 from is mapped to `/home/app/covidsp` in the container.
 
-        cd covidsp
+        `cd covidsp`
 
 7. For now, the Docker container needs some local R packages installed. Run this:
 
@@ -74,21 +78,18 @@ If you want to install all the packages on your local computer, in COVIDScenario
     *If there's a prompt `Enter one or more numbers, or an empty line to skip updates:`, just hit `<Enter>`.
 
 
-
-
-
 --------------------------------------------------------------------------------------
 
 # Edit the config
 
 The config file config.yml controls all of the options currently available. (See  [this page for more details](https://github.com/HopkinsIDD/COVID19_Minimal/wiki/Config-File-Options).) 
 
-An example config file has been included int he COVID19_Minimal repository. 
+An example config file has been included in the COVID19_Minimal repository. 
 Start by replacing the US version with the non-US version using the following commands:
 
 ```
 rm config.yml # remove US-specific config
-mv config_nonUS.yml config.yml # copy non-US version to the generic file name
+mv config_nonUS.yml config.yml # rename the non-US default config file to the generic file name
 ```
 
 This file has a tabbed outline structure. We will refer to keys using their full position in the outline. For example, we denote
@@ -339,23 +340,27 @@ This should look like this, since you should be in the home directory of your re
 
 1. From the spatial scenario directory, create the Makefile using the R script.
 
-`Rscript COVIDScenarioPipeline/R/scripts/make_makefile.R -c config.yml`
+    `Rscript COVIDScenarioPipeline/R/scripts/make_makefile.R -c config.yml`
 
 2. Make a report directory and sub-directory because that is the .Rmd expects to be two directories below right now.
 
-`mkdir notebooks`    
-`cd notebooks`    
-`mkdir WES_today`    
+    ```
+    mkdir notebooks    
+    cd notebooks    
+    mkdir WES_today   
+    ```
 
 3. Make the initial R markdown (.Rmd) by running the following command.
 
-`Rscript -e 'rmarkdown::draft("notebooks/WES_today/WES_report.Rmd",template="country_report",package="report.generation",edit=FALSE)'`
+    `Rscript -e 'rmarkdown::draft("notebooks/WES_today/WES_report.Rmd",template="country_report",package="report.generation",edit=FALSE)'`
 
 4. Write the render line into compile_Rmd.R. (compile_Rmd.R is later used by fancy automation.)
 
-`echo 'rmarkdown::render("notebooks/WES_today/WES_report.Rmd", params=list(country_iso3="WES"))' >compile_Rmd.R`
+    `echo 'rmarkdown::render("notebooks/WES_today/WES_report.Rmd", params=list(country_iso3="WES"))' >compile_Rmd.R`
 
 5. Build and run.
+
+    `make`
 
 If you see the following error during the `make` command, this is a known bug in the report generation step, which `Rscript compile_Rmd.R` bypasses.
 ```
