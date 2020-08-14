@@ -136,12 +136,10 @@ If you do not already have the covidImportation package installed, you can see d
 
 Make a report directory and sub-directory because that is the .Rmd expects to be two directories below right now.
 
-    ```
     mkdir notebooks
     cd notebooks
     mkdir HI_today
     cd ../..
-    ```
 
 3. Make the initial R markdown (.Rmd) by running the following command.
 
