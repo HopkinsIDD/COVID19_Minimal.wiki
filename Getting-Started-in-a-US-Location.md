@@ -10,10 +10,10 @@ The COVIDScenarioPipeline repo should be cloned inside of a COVID19_spatial repo
 
 3. Checkout COVIDScenarioPipeline repo within the spatial repo.
 
-```
-cd COVID19_Hawaii
-git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
-```
+    ```
+    cd COVID19_Hawaii
+    git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
+    ```
 
 # Run Docker Image
 
@@ -39,13 +39,13 @@ For most users, we strongly recommend the use of the Docker container and the in
 
         `docker run -v ~/mysrcdir:/home/app/covidsp -it hopkinsidd/covidscenariopipeline:latest`
 
-        Replace `mysrcdir` with the path where the code is mounted on your machine (e.g., `~/myuser/COVID19_Hawaii`)
+    Replace `mysrcdir` with the path where the code is mounted on your machine (e.g., `~/myuser/COVID19_Hawaii`)
 
     On Windows:
 
         `docker run -it --rm -v %CD%:/home/app/covidsp hopkinsidd/covidscenariopipeline:latest`
 
-        **You may need to change "%CD%" to your explicit directory**
+    **You may need to change "%CD%" to your explicit directory**
 
 6. You are now in the docker container in /home/app. The directory you ran step #3 from is mapped to /home/app/covidsp inside the container.
 
