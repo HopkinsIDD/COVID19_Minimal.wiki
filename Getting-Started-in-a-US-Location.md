@@ -90,9 +90,9 @@ There are several tags in the config like `<Your State Postal Code>`.  Fill thes
 
 --------------------------------------------------------------------------------------
 
-# Prepare for generation of the geodata.csv, mobility.csv, and seeding.csv setup files
+# Prepare for generation of the setup files
 
-These files indicate the unique geoids that will be modeled and their accompanying mobility matrix. For the US location example, these data may be pulled from the US Census Bureau. The mobility matrix will be taken from publicly available county-level commuting data.
+Setup files include 1) geodata.csv, 2) mobility.csv, and 3) seeding.csv. These files indicate respectively, 1) the unique geoids that will be modeled, 2) their accompanying mobility matrix, and 3) the epidemic seeding for the simulations. For the US location example, these data may be pulled from the US Census Bureau. The mobility matrix will be taken from publicly available county-level commuting data.
 
 1. Pull large data in repo. This may involve installing the git LFS tool and adding your Census API key. You may acquire a Census API key [here](https://api.census.gov/data/key_signup.html).
 
@@ -104,9 +104,9 @@ cd ..
 export CENSUS_API_KEY=<copy your key here>
 ```
 
-2. The model build code will run a script `R/scripts/build_US_setup.R` and create a geodata and mobility file according to the specifications in your config file.
+2. The model build code will run a script `R/scripts/build_US_setup.R` and create a geodata and mobility file according to the specifications in your config file. N.B. This script does not need to be run separately.
 
-3. The model build code will run another script `R/scripts/create_seeding.R` and create an epidemic seeding file according to the specifications in your config file.
+3. The model build code will run another script `R/scripts/create_seeding.R` and create an epidemic seeding file according to the specifications in your config file. N.B. This script does not need to be run separately.
 
 --------------------------------------------------------------------------------------
 
