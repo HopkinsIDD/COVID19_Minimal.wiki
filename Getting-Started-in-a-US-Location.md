@@ -6,7 +6,7 @@ The COVIDScenarioPipeline repo should be cloned inside of a COVID19_spatial repo
 
 2. Clone the spatial repo you just created to the device where you intend to run the model.
 
-`git clone https://github.com/yourgithubuser/COVID19_Hawaii.git`
+    `git clone https://github.com/yourgithubuser/COVID19_Hawaii.git`
 
 3. Checkout COVIDScenarioPipeline repo within the spatial repo.
 
@@ -25,41 +25,41 @@ For most users, we strongly recommend the use of the Docker container and the in
 
 1. Go to the Docker Hub website (https://hub.docker.com) and create an account.
 
-2. Start the Docker service on your computer. One way is to download, install, and run Docker Desktop. The Google can help you with this, potentially more than our support team can, but feel free to ask questions.
+2. Start the Docker service on your computer. One way is to download, install, and run Docker Desktop. Google searches can help you with this, potentially more than our support team can, but feel free to ask questions.
 
 3. Open a terminal. For the docker commands in this section, if you encounter permissions errors, you will need to put `sudo` in front.
 
 4. Pull the docker image from hub.docker.com. You'll only have to do this the first time.
 
-`docker pull hopkinsidd/covidscenariopipeline:latest`
+    `docker pull hopkinsidd/covidscenariopipeline:latest`
 
 5. Run the docker container with your current directory mounted as /home/app/covidsp
 
-On Linux or Mac:
+    On Linux or Mac:
 
-`docker run -v ~/mysrcdir:/home/app/covidsp -it hopkinsidd/covidscenariopipeline:latest`
+        `docker run -v ~/mysrcdir:/home/app/covidsp -it hopkinsidd/covidscenariopipeline:latest`
 
-Replace `mysrcdir` with the path where the code is mounted on your machine (e.g., `~/myuser/COVID19_Hawaii`)
+        Replace `mysrcdir` with the path where the code is mounted on your machine (e.g., `~/myuser/COVID19_Hawaii`)
 
-On Windows:
+    On Windows:
 
-`docker run -it --rm -v %CD%:/home/app/covidsp hopkinsidd/covidscenariopipeline:latest`
+        `docker run -it --rm -v %CD%:/home/app/covidsp hopkinsidd/covidscenariopipeline:latest`
 
-**You may need to change "%CD%" to your explicit directory**
+        **You may need to change "%CD%" to your explicit directory**
 
 6. You are now in the docker container in /home/app. The directory you ran step #3 from is mapped to /home/app/covidsp inside the container.
 
-`cd covidsp`
+    `cd covidsp`
 
 7. The Docker container needs some local R packages installed. Run this:
 
-`Rscript COVIDScenarioPipeline/local_install.R`
+    `Rscript COVIDScenarioPipeline/local_install.R`
 
 If there's a prompt `Enter one or more numbers, or an empty line to skip updates:`, just hit `<Enter>`.
 
 8. The Docker container requires local Python packages to be installed. Run:
 
-`python COVIDScenarioPipeline/setup.py install`
+    `python COVIDScenarioPipeline/setup.py install`
 
 # Edit the config
 
