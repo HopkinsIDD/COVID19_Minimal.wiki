@@ -8,9 +8,9 @@ spatial_setup:
 ```
 as `spatial_setup::geodata` having a value of `minimal`
 
-# Type/Formats
+# Description of Types/Formats
 
-* date is [year]-[month]-[day]. Ex) 2020-01-31
+* date is [year]-[month]-[day]. (e.g., 2020-01-31)
 * boolean is either "TRUE" or "FALSE"
 * probability is a float between 0 and 1
 * distribution is the following config structure:
