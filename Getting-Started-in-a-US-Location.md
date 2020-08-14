@@ -14,6 +14,8 @@ The COVIDScenarioPipeline repo should be cloned inside of a COVID19_spatial repo
     cd COVID19_Hawaii
     git clone https://github.com/HopkinsIDD/COVIDScenarioPipeline.git
     ```
+--------------------------------------------------------------------------------------
+
 
 # Run Docker Image
 
@@ -85,6 +87,7 @@ There are several tags in the config like `<Your State Postal Code>`.  Fill thes
 | spatial_setup::shapefile_name | same as spatial_setup::shapefile | shp/counties_2010_HI.shp |
 | importation::census_api_key | An api_key to use [tidycensus](https://walkerke.github.io/tidycensus/reference/census_api_key.html).| Please protect this key |
 
+--------------------------------------------------------------------------------------
 
 # Generate geodata.csv and mobility.csv setup files
 
@@ -106,6 +109,8 @@ export CENSUS_API_KEY=<copy your key here>
 
 3. Check the contents of data/geodata.csv and data/mobility.csv.
 
+--------------------------------------------------------------------------------------
+
 # Create seeding file
 
 This command creates an epidemic seeding file according to the options specified in `config.yml`.
@@ -115,6 +120,8 @@ This command creates an epidemic seeding file according to the options specified
 `Rscript COVIDScenarioPipeline/R/scripts/create_seeding.R -c config.yml`
 
 2. Check the contents of data/minimal/seeding.csv
+
+--------------------------------------------------------------------------------------
 
 # Get shapefile data
 
@@ -128,6 +135,8 @@ covidImportation::get_county_pops(c('HI'), 'HI')
 ```
 
 If you do not already have the covidImportation package installed, you can see directions for its installation [here](https://github.com/HopkinsIDD/covidImportation).
+
+--------------------------------------------------------------------------------------
 
 
 # Build and run
@@ -176,6 +185,8 @@ Rscript compile_Rmd.R # Getting around report generation bug
 Tada! The data that you are looking for is in csv's in the folders `model_output` and `hospitalization`.
 
 The report you are looking for is in `notebooks/HI_today/HI_report.html`. You should modify its associated Rmd file in order to add more details to your report. The html output file may be viewed in a web browser.
+
+--------------------------------------------------------------------------------------
 
 # Exit the Docker container
 
