@@ -90,11 +90,10 @@ There are several tags in the config like `<Your State Postal Code>`.  Fill thes
 
 --------------------------------------------------------------------------------------
 
-# Generate geodata.csv and mobility.csv setup files
+# Prepare for generation of the geodata.csv, mobility.csv, and seeding.csv setup files
 
 These files indicate the unique geoids that will be modeled and their accompanying mobility matrix. For the US location example, these data may be pulled from the US Census Bureau. The mobility matrix will be taken from publicly available county-level commuting data.
 
-For US locations:
 1. Pull large data in repo. This may involve installing the git LFS tool and adding your Census API key. You may acquire a Census API key [here](https://api.census.gov/data/key_signup.html).
 
 ```
@@ -104,23 +103,10 @@ git lfs pull
 cd ..
 export CENSUS_API_KEY=<copy your key here>
 ```
-2. From the spatial scenario directory, create long-form geodata and mobility files with:
 
-`Rscript COVIDScenarioPipeline/R/scripts/build_US_setup.R -c config.yml -p COVIDScenarioPipeline`
+2. The model build code will run a script `R/scripts/build_US_setup.R` and create a geodata and mobility file according to the specifications in your config file.
 
-3. Check the contents of data/geodata.csv and data/mobility.csv.
-
---------------------------------------------------------------------------------------
-
-# Create seeding file
-
-This command creates an epidemic seeding file according to the options specified in `config.yml`.
-
-1. Once the geodata.csv file exists, create a seeding file by running:
-
-`Rscript COVIDScenarioPipeline/R/scripts/create_seeding.R -c config.yml`
-
-2. Check the contents of data/minimal/seeding.csv
+3. The model build code will run another script `R/scripts/create_seeding.R` and create an epidemic seeding file according to the specifications in your config file.
 
 --------------------------------------------------------------------------------------
 
@@ -144,30 +130,32 @@ If you do not already have the covidImportation package installed, you can see d
 
 1. From the spatial scenario directory, create the Makefile using the R script.
 
-`Rscript COVIDScenarioPipeline/R/scripts/make_makefile.R -c config.yml`
+    `Rscript COVIDScenarioPipeline/R/scripts/make_makefile.R -c config.yml`
 
 2. There is a bug in the Makefile that causes the report generation done by the make command in step 5 to fail. To get around this, steps 2-4.
 
 Make a report directory and sub-directory because that is the .Rmd expects to be two directories below right now.
 
-```
-mkdir notebooks
-cd notebooks
-mkdir HI_today
-cd ../..
-```
+    ```
+    mkdir notebooks
+    cd notebooks
+    mkdir HI_today
+    cd ../..
+    ```
 
 3. Make the initial R markdown (.Rmd) by running the following command.
 
-`Rscript -e 'rmarkdown::draft("notebooks/HI_today/HI_report.Rmd",template="state_report",package="report.generation",edit=FALSE)'`
+    `Rscript -e 'rmarkdown::draft("notebooks/HI_today/HI_report.Rmd",template="state_report",package="report.generation",edit=FALSE)'`
 
 4. Write the render line into compile_Rmd.R. (compile_Rmd.R is later used by fancy automation.)
 
-`echo 'rmarkdown::render("notebooks/HI_today/HI_report.Rmd", params=list(state_usps="HI"))' >compile_Rmd.R`
+    `echo 'rmarkdown::render("notebooks/HI_today/HI_report.Rmd", params=list(state_usps="HI"))' >compile_Rmd.R`
 
 5. Build and run.
 
-`make`
+    `make`
+
+    This command will generate the setup files, run the model simulations, and generate a dummy report, as specified in `config.yml`.
 
 If you see the following error during the `make` command, this is a known bug in the report generation step, which `Rscript compile_Rmd.R` bypasses.
 ```
