@@ -16,7 +16,6 @@ The COVIDScenarioPipeline repo should be cloned inside of a COVID19_spatial repo
     ```
 --------------------------------------------------------------------------------------
 
-
 # Run Docker Image
 
 While working with this pipeline, we recommend that you edit files from your local machine and run scripts from the provided Docker container. The advantage of this container is that it already has all the packages installed, which takes some time. 
@@ -62,6 +61,8 @@ If there's a prompt `Enter one or more numbers, or an empty line to skip updates
 8. The Docker container requires local Python packages to be installed. Run:
 
     `python COVIDScenarioPipeline/setup.py install`
+
+--------------------------------------------------------------------------------------
 
 # Edit the config
 
