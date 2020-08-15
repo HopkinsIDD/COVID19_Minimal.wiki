@@ -63,7 +63,7 @@ report_location_name: Hawaii
 | include_in_report | optional     | boolean | name of boolean column in geodata |
 | shapefile_name    | optional     | path to file relative to base_path | |
 | shapefile         | optional     | path to file relative to base_path; identical to shapefile_name | |
-| nonUS_mobility_setup | required for non-US locations    | boolean | name of boolean column in geodata |
+| nonUS_mobility_setup | required for non-US locations    | path to file relative to base_path | |
 | nonUS_pop_setup   | required for non-US locations | path to file relative to base_path | |
 
 ```
