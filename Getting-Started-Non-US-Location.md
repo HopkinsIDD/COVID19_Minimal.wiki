@@ -59,7 +59,7 @@ For most users, we strongly recommend the use of the Docker container and the in
     
         `docker run -it --rm -v ~/mysrcdir:/home/app/covidsp hopkinsidd/covidscenariopipeline:latest`
         
-        Replace `mysrcdir` with the path where the code is mounted on your machine (e.g., `~/myuser/COVID19_Westeros`)
+    Replace `mysrcdir` with the path where the code is mounted on your machine (e.g., `~/myuser/COVID19_Westeros`)
     
     On Windows:
     
@@ -123,7 +123,7 @@ spatial_setup:
 
 <br>
 
-$\rightarrow$  Delete the line `this_file_is_unedited`, or set it's value to FALSE. This is just to make sure people edit the config.yml.    
+Delete the line `this_file_is_unedited`, or set it's value to FALSE. This is just to make sure people edit the config.yml.    
 
 <br>    
     
