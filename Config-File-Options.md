@@ -63,6 +63,8 @@ report_location_name: Hawaii
 | include_in_report | optional     | boolean | name of boolean column in geodata |
 | shapefile_name    | optional     | path to file relative to base_path | |
 | shapefile         | optional     | path to file relative to base_path; identical to shapefile_name | |
+| nonUS_mobility_setup | required for non-US locations    | boolean | name of boolean column in geodata |
+| nonUS_pop_setup   | required for non-US locations | path to file relative to base_path | |
 
 ```
 spatial_setup:
@@ -188,7 +190,8 @@ FolderDraw is required if the importation section is present and requires `folde
 | folder_path | required for FolderDraw  | path to folder                | |
 | lambda_file | required for PoissonDistributed | path to file           | |
 | delay_incidC| optional for PoissonDistributed | numeric | Assumption for number of days delay between infection and case confirmation for seeding with the PoissonDistributed method. Default is 5 days. |
-| ratio_incidC | optional for PoissonDistributed | numeric | Assumption for ratio of infections to confirmed cases for seeding with the PoissonDistributed method. Default is 10 infections per confirmed case. |
+| ratio_incidC | optional for PoissonDistributed | numeric | Assumption for ratio of infections to confirmed cases for seeding with the PoissonDistributed method. Default is 10 infections per confirmed case. | |
+| casedata_file | required for non-US locations | path to the data file from which the seeding setup file will be created | | 
 
 ```
 seeding:
