@@ -1,8 +1,8 @@
-We recommend reviewing the `Getting Started` pages before reading this page on the detailed configuration file options.
+We recommend reviewing the `Getting Started` pages before reading this page on the detailed configuration file options. For an example of a full configuration file, see `config.yml` in this repository or the [Supplementary Material of our preprint](https://www.medrxiv.org/content/10.1101/2020.06.11.20127894v1).
 
 # Overview
 
-The config file config.yml controls all of the options currently available. This file has a tabbed outline structure. We will refer to keys using their full position in the outline.  For example, we denote
+The model configuration file config.yml controls all of the options currently available. This file has a tabbed outline structure. We will refer to keys using their full position in the outline.  For example, we denote
 ```
 spatial_setup:
   ...
