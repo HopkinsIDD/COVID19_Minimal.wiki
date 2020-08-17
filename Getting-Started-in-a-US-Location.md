@@ -104,9 +104,9 @@ cd ..
 export CENSUS_API_KEY=<copy your key here>
 ```
 
-2. The model build code will run a script `R/scripts/build_US_setup.R` and create a geodata and mobility file according to the specifications in your config file. N.B. This script does not need to be run separately.
+2. Be aware that the model build code will run a script `R/scripts/build_US_setup.R` and create a geodata and mobility file according to the specifications in your config file. You will not need to run this script separately.
 
-3. The model build code will run another script `R/scripts/create_seeding.R` and create an epidemic seeding file according to the specifications in your config file. N.B. This script does not need to be run separately.
+3. Be aware that the model build code will run another script `R/scripts/create_seeding.R` and create an epidemic seeding file according to the specifications in your config file. You will not need to run this script separately.
 
 --------------------------------------------------------------------------------------
 
