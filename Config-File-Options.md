@@ -180,7 +180,7 @@ importation:
 
 ## `seeding` section
 
-There are two different seeding methods: FolderDraw and PoissonDistributed.
+There are two different seeding methods: 1) based on air importation (FolderDraw) and 2) based on earliest identified cases (PoissonDistributed)
 
 FolderDraw is required if the importation section is present and requires `folder_path`. Otherwise, put PoissonDistributed, which requires `lambda_file`.
 
@@ -193,12 +193,13 @@ FolderDraw is required if the importation section is present and requires `folde
 | ratio_incidC | optional for PoissonDistributed | numeric | Assumption for ratio of infections to confirmed cases for seeding with the PoissonDistributed method. Default is 10 infections per confirmed case. | |
 | casedata_file | required for non-US locations | path to the data file from which the seeding setup file will be created | | 
 
+If using the `importation` section of the config and the air importation model:
 ```
 seeding:
   method: FolderDraw
   folder_path: importation/HI/
 ```
-or
+or if seeding according to the earliest identified cases:
 ```
 seeding:
   method: PoissonDistributed
