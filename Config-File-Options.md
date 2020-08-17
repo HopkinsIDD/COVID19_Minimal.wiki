@@ -67,6 +67,7 @@ report_location_name: Hawaii
 | shapefile         | optional     | path to file relative to base_path; identical to shapefile_name | |
 | nonUS_mobility_setup | required for non-US locations    | path to file relative to base_path | |
 | nonUS_pop_setup   | required for non-US locations | path to file relative to base_path | |
+| geoid_params_file | required for non-US locations if running age-specific hospitalization adjustment | path to file with geoid-specific relative risks of health outcomes | |
 
 ```
 spatial_setup:
@@ -324,7 +325,13 @@ interventions:
 
 ## `hospitalization` section
 
-### config options for age-standardized `hospitalization` calculations
+There are two modules for the calculation of health outcomes. One module enables location-specific health outcome risks (e.g., accounting for differences in age distribution between location), by using the risk of various health outcomes relative to a national average. A second module specifies un-adjusted, population-wide health outcome risks and requires slightly different parameters than the location-specific calculation, which is preferred.
+
+### config options for location-specific `hospitalization` calculations
+
+A location-specific age-adjustment requires the existence of a "geoid params" file. 
+* For county-level models in the US, this file is already provided in `COVIDScenarioPipeline/sample_data/geoid-params.csv` and you need only to set `hospitalization::run_age_adjust` to TRUE. 
+* For models outside of the US, you will need to create this geoid params file (see the [Getting Started page for Non US locations](https://github.com/HopkinsIDD/COVID19_Minimal/wiki) under "Calculate age-specific outcomes parameters for each district"). You will also need to specify the path to this file under `spatial_setup::geoid_params_file` (see above) and set `hospitalization::run_age_adjust` to TRUE.
 
 | Config Item               | Required?    | Type/Format     | Description |
 |---------------------------|--------------|-----------------|-------------|
@@ -359,7 +366,7 @@ hospitalization:
     time_onset_death: [2.84, 0.52]
 ```
 
-### old config options for `hospitalization`
+### Unadjusted population-wide config options for `hospitalization` calculations
 
 | Config Item               | Required?    | Type/Format     | Description     |
 |---------------------------|--------------|-----------------|-----------------|
@@ -396,7 +403,7 @@ hospitalization:
 
 ## `report` section
 
-The `report` section is optional and provides settings for making an RMD report.
+The `report` section is optional and provides settings for making an R Markdown report.
 
 If you wish to include it, here are the options.
 
