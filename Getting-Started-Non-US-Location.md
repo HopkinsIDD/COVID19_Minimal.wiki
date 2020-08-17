@@ -266,7 +266,7 @@ For non-US locations:
         
 <br>
 
-2. The model build code will run a script `R/scripts/build_nonUS_setup.R` and create a geodata and mobility file according to the specifications in your config file. For this setup script to run correctly, you will need to specify `spatial_setup::nonUS_mobility_setup` and `spatial_setup::nonUS_pop_setup` in your [config file](https://github.com/HopkinsIDD/COVID19_Minimal/wiki/Config-File-Options#spatial_setup-section). N.B. This script does not need to be run separately. 
+2. Be aware that the model build code will run a script `R/scripts/build_nonUS_setup.R` and create a geodata and mobility file according to the specifications in your config file. For this setup script to run correctly, you will need to specify `spatial_setup::nonUS_mobility_setup` and `spatial_setup::nonUS_pop_setup` in your [config file](https://github.com/HopkinsIDD/COVID19_Minimal/wiki/Config-File-Options#spatial_setup-section). You will not need to run the script separately. 
   
 <br>  
 
