@@ -1,3 +1,5 @@
+We recommend reviewing the `Getting Started` pages before reading this page on the detailed configuration file options.
+
 # Overview
 
 The config file config.yml controls all of the options currently available. This file has a tabbed outline structure. We will refer to keys using their full position in the outline.  For example, we denote
