@@ -253,7 +253,7 @@ This section lets you  specify custom intervention scenarios.
 
 Each string in `scenarios` should have a corresponding named setting in `settings`.
 
-Right now, there are three types of templates: Reduce, ReduceR0 and Stacked. The ReduceR0 template is a special and redundant case of the Reduce template for the the `r0` parameter. Stacked allows you to combine other settings together in one run.
+Right now, there are three types of templates: Reduce, ReduceR0 and Stacked. The ReduceR0 template is a special and redundant case of the Reduce template for the the `r0` parameter. The Stacked template allows you to combine multiple interventions (Reduce or Stacked) together into a single intervention scenario.
 
 | Item              | Required?             | Type/Format                                     | Description |
 |-------------------|-----------------------|-------------------------------------------------| ------------|
@@ -267,7 +267,6 @@ Right now, there are three types of templates: Reduce, ReduceR0 and Stacked. The
 | fatigue_frequency_days | optional for Reduce, ReduceR0 | numeric | Number of days it takes for the NPI to reach the new value |
 | fatigue_min | optional for Reduce, ReduceR0 | numeric | Minimum intervention effectivness for fatiguing interventions, clip values below this minimum |
 | fatigue_type | optional for Reudce, Reduce R0 | "geometric" | If specified, produce a geometric fatiguing rate instead of a linear fatiguing rate |
-
 
 ```
 interventions:
@@ -366,7 +365,7 @@ hospitalization:
     time_onset_death: [2.84, 0.52]
 ```
 
-### Unadjusted population-wide config options for `hospitalization` calculations
+### Un-adjusted population-wide config options for `hospitalization` calculations
 
 | Config Item               | Required?    | Type/Format     | Description     |
 |---------------------------|--------------|-----------------|-----------------|
