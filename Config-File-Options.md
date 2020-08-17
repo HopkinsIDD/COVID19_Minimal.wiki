@@ -22,7 +22,7 @@ as `spatial_setup::geodata` having a value of `minimal`
 | distribution    | **required**               | "fixed" or "uniform"    |
 | value           | required for "fixed"       | fraction or probability |
 | low             | required for "uniform"     | fraction or probability |
-| high            | required for "uniform"     | fraction probability    |
+| high            | required for "uniform"     | fraction or probability |
 
 # Sections
 
