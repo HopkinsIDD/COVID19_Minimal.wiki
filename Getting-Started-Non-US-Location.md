@@ -314,7 +314,7 @@ The COVID19_Minimal repository has an example seeding::lambda_file `data/minimal
     - `date`:   date cases occur    
     - `amount`: percentage of population infected    
 
-The model build code will run a script `R/scripts/create_seeding.R` and create an epidemic seeding file according to the specifications in your [config file](https://github.com/HopkinsIDD/COVID19_Minimal/wiki/Config-File-Options#seeding-section). N.B. This script does not need to be run separately.
+Be aware that the model build code will run a script `R/scripts/create_seeding.R` and create an epidemic seeding file according to the specifications in your [config file](https://github.com/HopkinsIDD/COVID19_Minimal/wiki/Config-File-Options#seeding-section). You will not need to run the script separately.
 
 <br>
 
