@@ -327,11 +327,11 @@ interventions:
 
 There are two modules for the calculation of health outcomes. One module enables location-specific health outcome risks (e.g., accounting for differences in age distribution between location), by using the risk of various health outcomes relative to a national average. A second module specifies un-adjusted, population-wide health outcome risks and requires slightly different parameters than the location-specific calculation, which is preferred.
 
-### config options for location-specific `hospitalization` calculations
+### Location-specific `hospitalization` calculations
 
 A location-specific age-adjustment requires the existence of a "geoid params" file. 
 * For county-level models in the US, this file is already provided in `COVIDScenarioPipeline/sample_data/geoid-params.csv` and you need only to set `hospitalization::run_age_adjust` to TRUE. 
-* For models outside of the US, you will need to create this geoid params file (see the [Getting Started page for Non US locations](https://github.com/HopkinsIDD/COVID19_Minimal/wiki) under "Calculate age-specific outcomes parameters for each district"). You will also need to specify the path to this file under `spatial_setup::geoid_params_file` (see above) and set `hospitalization::run_age_adjust` to TRUE.
+* For models outside of the US, you will need to create this geoid params file (see the [Getting Started page for Non US locations](https://github.com/HopkinsIDD/COVID19_Minimal/wiki) under "Calculate age-specific outcomes parameters for each district"). You will also need to specify the path to this file under `spatial_setup::geoid_params_file` ([see above](https://github.com/HopkinsIDD/COVID19_Minimal/wiki/Config-File-Options#spatial_setup-section)) and set `hospitalization::run_age_adjust` to TRUE.
 
 | Config Item               | Required?    | Type/Format     | Description |
 |---------------------------|--------------|-----------------|-------------|
@@ -403,7 +403,7 @@ hospitalization:
 
 ## `report` section
 
-The `report` section is optional and provides settings for making an R Markdown report.
+The `report` section is completely optional and provides settings for making an R Markdown report. For an example of a report, see the Supplementary Material of our [preprint](https://www.medrxiv.org/content/10.1101/2020.06.11.20127894v1)
 
 If you wish to include it, here are the options.
 
